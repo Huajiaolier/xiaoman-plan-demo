@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="cache-control" content="no-store">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f4f4f1">
+<title>小满 · 数据周报 · 2026-11-01 ~ 2026-11-30</title>
+<style>
+/* ==========================================================================
+   人间美事 · 达人数据周报（免登录公开页 · 服务端渲染版）· report-public.css
+   ──────────────────────────────────────────────────────────────────────────
+   独立页面样式：不引用 app.css，不带任何登录门禁/后台壳，不引库、不引外链图、
+   不引外链字体。token 逐字取自 app.css:45-56 / 63-70 / 73-90 / 93-105 /
+   108-125（Minimal 暖灰体系）与 web-v1.css:30-33，只搬本页用到的部分；
+   值与源文件一致，没有新造品牌色。
+
+   2026-11-24 视觉加厚（WO-REPORT-VISUAL-20261124）：
+     · 顶部新增「本期概览」：总播放大数字 + 本周/上周双条对比；
+     · 官方指标改为 2 列网格 + 达标环 + 中位刻度；
+     · 逐条作品加平台/时长/音乐/阶段标记与播放表现条；
+     · 优化建议改为编号行动卡 + 诊断覆盖条；
+     · 热点加关键词热度墙、平台占比条、条目热度条；
+     · 全部图形用内联 SVG + CSS，页面仍为 0 个 script 标签、0 张外链图。
+
+   2026-11-25 热点改成「每条作品一行一图」（WO-REPORT-HOTCOVER-ROW-20261125）：
+     · 关键词只作分组头（词 + 命中条数 + 平台占比 + 热度），组内每条作品一行；
+     · 每行左侧是本条作品自己的封面，外框 9:16 与落盘真图 225×400 同比例；
+     · 缩略图只用同域 /covers/ 静态文件，不内联 base64、不引第三方；
+     · 无图 / 断图由底色 + 标题首字 + 平台徽标兜底，三态同高，无任何内联脚本。
+
+    2026-11-26 新增「04 档期表」（WO-REPORT-SCHEDULE-DESIGN-20261126）：
+     · 一条排期一行：日期 / 广告或作品 / 品牌+品类 / 发布账号 / 达人到手；
+     · 按年→月分组，12 个月全列，原生 <details>，当前月服务端默认展开；
+     · 金额只显示达人到手，未录入显示「—」；已取消商单不渲染；
+     · 390 收成两行，无横向滚动；无 script、无外链，打印时全部展开。
+     原「04 本期热点关键词」顺延为 05（可见编号连续为 01–05）。
+
+    2026-11-26 档期表加结款三态（WO-REPORT-SCHEDULE-SETTLE-20261126）：
+     · 只标「已结款 / 未结款」，其余不标；金额未录入显示「—」；
+       未交稿不标已结款；结款徽标是文字，色弱可读；
+     · 左条 = 发布状态，已发布绿 / 还没发布红，一律实线，不用虚线；
+       默认月 = 打开页面时的当月，卡片固定三级、同日等高；
+     · 按老板 2026-11-26 原话：顶部统计条与月份金额统计全部删除，
+       页面不出现任何金额统计。
+
+    2026-11-26 R2（WO-REPORT-SCHEDULE-R2-20261126）：
+     · 列改五列：日期 / 广告·作品 / 达人到手 / 发布账号 / 结款；
+       品牌（粗）与品类（小字）并入广告格，title 为空时直接用品牌·品类；
+     · 更新时间行 YYYY-MM-DD HH:MM 独立一行（SCHEDULE_UPDATED_AT 占位符），
+       generated_at 缺失或非法时整行不渲染；
+     · 不再显示结款日期：商单表没有真实付款日，不能拿最后修改时间冒充。
+   ========================================================================== */
+
+:root {
+  /* 中性灰阶（暖调）· app.css:45-56 */
+  --gray-0:#ffffff;
+  --gray-25:#fbfaf8;
+  --gray-50:#f4f4f1;
+  --gray-100:#ecebe6;
+  --gray-200:#dedcd5;
+  --gray-300:#c6c3ba;
+  --gray-400:#9a968b;
+  --gray-500:#726e64;
+  --gray-600:#54514a;
+  --gray-700:#3a3833;
+  --gray-800:#232220;
+  --gray-900:#0C0C09;
+
+  /* alpha 层级 · app.css:63-70 */
+  --a-line:rgba(12,12,9,.09);
+  --a-line-strong:rgba(12,12,9,.15);
+  --a-line-soft:rgba(12,12,9,.06);
+  --a-text-1:rgba(12,12,9,.94);
+  --a-text-2:rgba(12,12,9,.66);
+  --a-text-3:rgba(12,12,9,.64);
+  --a-text-4:rgba(12,12,9,.60);
+
+  /* 主色 / 次色 · app.css:73-86 */
+  --accent:#0C0C09;
+  --accent-a:rgba(12,12,9,.07);
+  --accent-ring:rgba(12,12,9,.32);
+  --accent-2:#312C85;
+  --accent-2-a:rgba(49,44,133,.10);
+
+  /* 平台色：数据编码，不是装饰 · app.css:89-90 */
+  --dy:#b0453b;
+  --xhs:#a83e66;
+
+  /* 阴影 · app.css:93-105 */
+  --ring-1:0 0 0 1px var(--a-line-soft);
+  --surface-1:0 0 0 1px var(--a-line-soft), 0 1px 2px -1px rgba(12,12,9,.06);
+  --surface-2:0 0 0 1px var(--a-line), 0 1px 2px -1px rgba(12,12,9,.06), 0 3px 8px -3px rgba(12,12,9,.05);
+
+  /* 排版 / 间距 / 圆角 · app.css:108-125 */
+  --fs-10:10px; --fs-11:11px; --fs-12:12px; --fs-13:13px; --fs-14:14px;
+  --fs-15:15px; --fs-17:17px; --fs-20:20px; --fs-24:24px;
+  --fs-22:22px; --fs-30:30px;
+  --lh-tight:1.28; --lh-base:1.55;
+  --tk-tight:-.011em; --tk-caps:.07em;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px;
+  --s6:24px; --s7:32px; --s8:40px; --s9:56px;
+  --r1:4px; --r2:6px; --r3:8px; --r4:10px; --r5:12px; --r6:16px; --r-full:999px;
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --t-fast:120ms; --t:180ms;
+
+  /* v1 版式令牌 · web-v1.css:30-33 */
+  --v1-radius:14px;
+  --v1-ring:inset 0 0 0 1px var(--a-line);
+  --v1-ink:var(--accent);
+
+  --font:-apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro SC",
+         "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-num:-apple-system, "SF Pro Display", "SF Pro Text", "Helvetica Neue", sans-serif;
+}
+
+*, *::before, *::after { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body {
+  margin:0; background:var(--gray-50); color:var(--gray-900);
+  font-family:var(--font); font-size:var(--fs-13); line-height:var(--lh-base);
+  letter-spacing:var(--tk-tight);
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+.num { font-family:var(--font-num); font-variant-numeric:tabular-nums; }
+a { color:inherit; }
+.sr-only {
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+  overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+}
+
+.page { max-width:820px; margin:0 auto; padding:var(--s8) var(--s6) var(--s9); }
+
+/* ── 页头 ───────────────────────────────────────────────── */
+.brand {
+  display:flex; align-items:baseline; gap:var(--s2);
+  font-size:var(--fs-10); font-weight:600; letter-spacing:var(--tk-caps);
+  color:var(--a-text-4); text-transform:uppercase;
+}
+.brand i { font-style:normal; width:14px; height:1px; background:var(--a-line-strong); }
+.hero h1 {
+  margin:var(--s4) 0 var(--s2); font-size:34px; font-weight:650;
+  line-height:1.15; letter-spacing:-.025em;
+}
+.meta { display:flex; flex-wrap:wrap; align-items:baseline; gap:var(--s2); font-size:var(--fs-14); }
+.meta .period { color:var(--a-text-2); font-variant-numeric:tabular-nums; }
+.dot { color:var(--a-text-4); }
+.sub { margin:var(--s2) 0 0; font-size:var(--fs-11); color:var(--a-text-3); }
+
+.notice {
+  display:inline-flex; align-items:center; gap:var(--s1);
+  margin:var(--s3) 0 0; padding:3px var(--s2);
+  border-radius:var(--r-full); background:var(--accent-2-a); color:var(--accent-2);
+  font-size:var(--fs-11); font-weight:580; letter-spacing:0;
+}
+.notice::before { content:""; width:5px; height:5px; border-radius:50%; background:var(--accent-2); }
+
+/* ── 顶部概览：本周 vs 上周 ─────────────────────────────── */
+.ov {
+  position:relative; margin:var(--s6) 0 var(--s4); padding:var(--s5) var(--s6) var(--s5);
+  background:var(--gray-0); border-radius:var(--v1-radius);
+  box-shadow:var(--surface-2); overflow:hidden;
+}
+.ov::before { content:""; position:absolute; left:0; top:0; width:72px; height:3px; background:var(--accent); }
+.ov-h {
+  display:flex; justify-content:space-between; align-items:baseline;
+  gap:6px var(--s4); flex-wrap:wrap; margin-bottom:var(--s4);
+}
+.ov-eyebrow { font-size:var(--fs-10); font-weight:650; letter-spacing:.1em; color:var(--a-text-3); text-transform:uppercase; }
+.ov-period { font-size:var(--fs-10); color:var(--a-text-4); font-variant-numeric:tabular-nums; }
+.ov-period b { font-weight:600; color:var(--a-text-2); }
+.ov-period i { font-style:normal; margin:0 5px; color:var(--gray-300); }
+.ov-main {
+  display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+  gap:var(--s6); align-items:end;
+}
+.ov-hero { min-width:0; }
+.ov-hero-row { display:flex; align-items:baseline; gap:var(--s2); flex-wrap:wrap; }
+.ov-hero-v {
+  font-size:54px; font-weight:650; line-height:.95;
+  letter-spacing:-.035em; white-space:nowrap;
+}
+.ov-hero-v small { font-size:19px; font-weight:560; letter-spacing:0; margin-left:1px; }
+.ov-hero-v--empty { font-size:22px; font-weight:600; color:var(--a-text-3); letter-spacing:-.01em; line-height:1.25; white-space:normal; }
+.ov-hero-l { margin-top:9px; font-size:var(--fs-10); color:var(--a-text-3); }
+.ov-hero-l b { color:var(--a-text-2); font-weight:600; font-variant-numeric:tabular-nums; }
+
+.delta {
+  display:inline-flex; align-items:center; padding:2px 7px;
+  border-radius:var(--r-full); background:var(--gray-100);
+  font-size:var(--fs-10); font-weight:650; letter-spacing:0;
+  font-variant-numeric:tabular-nums; white-space:nowrap;
+}
+.delta.up { color:var(--accent); }
+.delta.down { color:var(--dy); }
+.delta.flat { color:var(--a-text-3); }
+
+.cmp { min-width:0; display:flex; flex-direction:column; gap:6px; }
+.cmp-legend { display:flex; justify-content:flex-end; gap:var(--s3); margin-bottom:1px; font-size:9px; color:var(--a-text-4); }
+.cmp-legend span { display:inline-flex; align-items:center; gap:4px; }
+.cmp-legend span::before { content:""; width:14px; height:4px; border-radius:2px; background:var(--accent); }
+.cmp-legend .lg--prev::before { background:var(--gray-300); }
+.cmp-r {
+  display:grid; grid-template-columns:62px minmax(0,1fr) 58px 54px;
+  gap:var(--s2); align-items:center;
+}
+.cmp-l { font-size:11px; color:var(--a-text-3); white-space:nowrap; }
+.cmp-bars { display:flex; flex-direction:column; gap:3px; min-width:0; }
+.cmp-bar { height:6px; border-radius:var(--r-full); background:var(--gray-100); overflow:hidden; }
+.cmp-bar i { display:block; height:100%; border-radius:var(--r-full); }
+.cmp-bar--cur i { background:var(--accent); }
+.cmp-bar--prev i { background:var(--gray-400); }
+.cmp-v { text-align:right; font-size:var(--fs-12); font-weight:620; white-space:nowrap; }
+.cmp-d { text-align:right; white-space:nowrap; }
+.cmp-d .delta { font-size:9px; padding:1px 5px; }
+
+/* ── 卡片 / 区块头 ─────────────────────────────────────── */
+.card {
+  margin:0 0 var(--s4); padding:var(--s5) var(--s6);
+  background:var(--gray-0); border-radius:var(--v1-radius);
+  box-shadow:var(--surface-2);
+}
+.sec-h {
+  display:flex; align-items:baseline; gap:var(--s2); flex-wrap:wrap;
+  margin:0 0 var(--s4); padding-bottom:var(--s2); border-bottom:1px solid var(--a-line);
+}
+.sec-i {
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:24px; height:18px; padding:0 5px; border-radius:var(--r1);
+  background:var(--gray-100); color:var(--a-text-3);
+  font-family:var(--font-num); font-size:9px; font-weight:650; letter-spacing:.04em;
+}
+.sec-h h2 { margin:0; font-size:var(--fs-14); font-weight:640; }
+.sec-n { margin-left:auto; font-size:var(--fs-10); color:var(--a-text-4); font-variant-numeric:tabular-nums; }
+
+/* ── 官方指标：达标环 + 2 列网格 ───────────────────────── */
+.stage-sum {
+  display:flex; align-items:center; gap:var(--s3); flex-wrap:wrap;
+  margin:0 0 var(--s4); padding:var(--s3);
+  border-radius:var(--r4); background:var(--gray-25);
+  box-shadow:inset 0 0 0 1px var(--a-line-soft);
+}
+.ring { position:relative; width:58px; height:58px; flex:0 0 58px; }
+.ring svg { display:block; width:58px; height:58px; }
+.ring .bg { stroke:var(--gray-100); }
+.ring .fg { stroke:var(--accent); }
+.ring-c {
+  position:absolute; inset:0; display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+}
+.ring-c b { font-size:16px; line-height:1; font-weight:650; }
+.ring-c small { font-size:8px; color:var(--a-text-4); margin-top:2px; }
+.stage-sum-t { min-width:0; }
+.stage-sum-t b { display:block; font-size:var(--fs-13); font-weight:640; }
+.stage-sum-t p { margin:3px 0 0; font-size:var(--fs-10); color:var(--a-text-4); }
+.stage-legend { margin-left:auto; display:flex; gap:var(--s3); flex-wrap:wrap; font-size:9px; color:var(--a-text-4); }
+.stage-legend span { display:inline-flex; align-items:center; gap:4px; }
+.stage-legend i { width:6px; height:6px; border-radius:50%; background:var(--accent); }
+.stage-legend .near i { background:var(--gray-600); }
+.stage-legend .low i { background:var(--gray-300); }
+
+.funnel { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:var(--s4) var(--s6); }
+.st { min-width:0; }
+.st-top { display:flex; align-items:baseline; gap:6px; }
+.st-n { flex:1; min-width:0; font-size:11.5px; font-weight:550; color:var(--a-text-2); line-height:1.3; }
+.st-v { font-size:var(--fs-17); font-weight:650; letter-spacing:-.01em; white-space:nowrap; }
+.st-j {
+  padding:1px 5px; border-radius:var(--r1);
+  font-size:8.5px; font-weight:650; letter-spacing:.02em; white-space:nowrap;
+}
+.st-j.ok { background:var(--accent); color:var(--gray-0); }
+.st-j.near { background:var(--gray-100); color:var(--gray-700); }
+.st-j.low { color:var(--a-text-3); box-shadow:inset 0 0 0 1px var(--a-line-strong); }
+.st-track { position:relative; height:7px; margin-top:7px; border-radius:var(--r-full); background:var(--gray-100); }
+.st-track i { display:block; height:100%; border-radius:var(--r-full); background:var(--accent); }
+.st-track i.near { background:var(--gray-600); }
+.st-track i.low { background:var(--gray-300); }
+.st-track em { position:absolute; top:-3px; bottom:-3px; width:1px; background:var(--a-line-strong); }
+.st-foot {
+  display:flex; justify-content:space-between; gap:var(--s2); margin-top:5px;
+  font-size:9.5px; color:var(--a-text-4); font-variant-numeric:tabular-nums;
+}
+.st-foot b { font-weight:600; color:var(--a-text-3); }
+.tip { margin:var(--s4) 0 0; font-size:10px; line-height:1.65; color:var(--a-text-4); }
+
+/* ── 逐条作品 ───────────────────────────────────────────── */
+.works { display:flex; flex-direction:column; }
+.work { padding:var(--s4) 0 var(--s3); border-top:1px solid var(--a-line-soft); }
+.work:first-child { border-top:0; padding-top:2px; }
+.work-h { display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin:0 0 6px; }
+.pbadge {
+  display:inline-flex; align-items:center; padding:1px 6px; border-radius:var(--r1);
+  font-size:8.5px; font-weight:650; letter-spacing:.03em; white-space:nowrap;
+}
+.pbadge--dy { color:var(--dy); background:var(--gray-100); }
+.pbadge--xhs { color:var(--xhs); background:var(--gray-100); }
+.work-dur { font-size:9.5px; font-weight:600; color:var(--a-text-3); font-variant-numeric:tabular-nums; }
+.work-music {
+  max-width:170px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  font-size:9.5px; color:var(--a-text-4);
+}
+.work-date { font-size:9.5px; color:var(--a-text-4); font-variant-numeric:tabular-nums; }
+.schip {
+  margin-left:auto; padding:1px 7px; border-radius:var(--r-full);
+  background:var(--gray-100); color:var(--gray-700);
+  font-size:8.5px; font-weight:600; white-space:nowrap;
+}
+.schip--rec { background:var(--accent); color:var(--gray-0); }
+.schip--good { background:var(--accent-2-a); color:var(--accent-2); }
+.schip--fav { background:var(--gray-900); color:var(--gray-0); }
+.work-t {
+  display:block; font-size:13px; font-weight:560; line-height:1.55;
+  color:var(--gray-900); text-decoration:none; overflow-wrap:anywhere;
+}
+a.work-t:hover { text-decoration:underline; text-underline-offset:2px; text-decoration-thickness:1px; }
+a.work-t:focus-visible { outline:2px solid var(--accent-ring); outline-offset:3px; border-radius:var(--r1); }
+.work-t .wa { margin-left:4px; vertical-align:-1px; color:var(--a-text-4); }
+.work-stats { display:flex; align-items:baseline; gap:18px; margin-top:7px; flex-wrap:wrap; }
+.wstat { display:inline-flex; align-items:baseline; gap:3px; }
+.wstat b { font-size:19px; font-weight:640; letter-spacing:-.01em; }
+.wstat small { font-size:9px; color:var(--a-text-4); }
+.wrate { font-size:9px; color:var(--a-text-4); }
+.wrate b { font-size:10.5px; font-weight:600; color:var(--a-text-2); }
+.work-bar { position:relative; height:6px; margin-top:9px; border-radius:var(--r-full); background:var(--gray-100); }
+.work-bar i { display:block; height:100%; border-radius:var(--r-full); background:var(--accent); }
+.work-bar em { position:absolute; top:-3px; bottom:-3px; width:1px; background:var(--a-line-strong); }
+.work-bar em::after {
+  content:""; position:absolute; left:-2px; top:-1px; width:5px; height:5px;
+  border-radius:50%; background:var(--gray-0); box-shadow:0 0 0 1px var(--a-line-strong);
+}
+.work-barcap {
+  display:flex; justify-content:space-between; gap:var(--s2); margin-top:4px;
+  font-size:9.5px; color:var(--a-text-4); font-variant-numeric:tabular-nums;
+}
+.work-barcap b { font-weight:600; color:var(--a-text-3); }
+
+/* ── 优化建议 ───────────────────────────────────────────── */
+.sug-cover {
+  display:flex; align-items:center; gap:var(--s3); flex-wrap:wrap;
+  margin:0 0 6px; padding:9px var(--s3);
+  border-radius:var(--r3); background:var(--gray-25);
+  box-shadow:inset 0 0 0 1px var(--a-line-soft);
+}
+.sug-cover-t { font-size:10px; color:var(--a-text-3); }
+.sug-cover-t b { font-size:12px; color:var(--accent); font-weight:650; }
+.sug-seg { display:flex; gap:2px; flex:1; max-width:180px; margin-left:auto; }
+.sug-seg i { flex:1; min-width:2px; height:5px; border-radius:2px; background:var(--gray-200); }
+.sug-seg i.on { background:var(--accent); }
+.sugs { list-style:none; margin:0; padding:0; }
+.sugs li {
+  display:grid; grid-template-columns:30px minmax(0,1fr); gap:10px;
+  padding:var(--s3) 0; border-top:1px solid var(--a-line-soft);
+}
+.sugs li:first-child { border-top:0; padding-top:var(--s2); }
+.sg-n {
+  font-family:var(--font-num); font-size:19px; font-weight:650;
+  line-height:1.15; color:var(--gray-300); letter-spacing:-.02em;
+}
+.sugs li:first-child .sg-n { color:var(--accent); }
+.sg-t { font-size:12.5px; line-height:1.65; color:var(--a-text-1); }
+.sg-t strong { font-weight:650; }
+
+/* ── 本期热点：关键词分组头 + 每条作品一行一图 ───────────── */
+.kw-note { margin:calc(var(--s2) * -1) 0 var(--s3); font-size:var(--fs-10); color:var(--a-text-4); }
+.kw-note:empty { display:none; }
+
+.kw { margin:0 0 var(--s5); }
+.kw:last-child { margin-bottom:0; }
+.kw-h { display:flex; align-items:baseline; gap:var(--s2); flex-wrap:wrap; margin:0 0 3px; }
+.kw-h h3 { margin:0; font-size:var(--fs-15); font-weight:640; letter-spacing:var(--tk-tight); }
+.kw-h h3::before { content:"#"; margin-right:2px; font-weight:480; color:var(--a-text-4); }
+.kw-m, .kw-heat { font-size:var(--fs-10); color:var(--a-text-3); font-variant-numeric:tabular-nums; }
+.kw-m b { font-weight:620; color:var(--gray-900); }
+.kw-m .sep { margin:0 2px; }
+.kw-heat { margin-left:auto; color:var(--a-text-4); }
+.kw-plat {
+  display:flex; width:132px; height:5px; margin:3px 0 2px;
+  border-radius:var(--r-full); overflow:hidden; background:var(--gray-100);
+}
+.kw-plat i { display:block; height:100%; }
+.kw-plat .dy { background:var(--dy); }
+.kw-plat .xhs { background:var(--xhs); }
+.kw-plat .other { background:var(--gray-300); }
+
+/* 热点条目：左封面 9:16 + 右文 + 热度。
+   有图 = 本地已落盘才出 img 标签；无图 = 色块 + 标题首字；
+   断图 = img 在但 404，外框比例固定、alt 文字不绘制，底色与首字透出。 */
+.hots { list-style:none; margin:0; padding:0; }
+.hot {
+  display:grid; grid-template-columns:56px minmax(0,1fr) 78px;
+  gap:6px var(--s3); align-items:center;
+  padding:10px 0; border-top:1px solid var(--a-line-soft);
+}
+.hot:first-child { border-top:0; padding-top:3px; }
+.hot-th {
+  position:relative; display:block; aspect-ratio:9 / 16; overflow:hidden;
+  border-radius:var(--r2);
+  background:linear-gradient(155deg, var(--gray-200), var(--gray-50));
+  box-shadow:inset 0 0 0 1px var(--a-line-soft);
+}
+.hot-ini {
+  position:absolute; inset:0; display:grid; place-items:center;
+  font-size:20px; font-weight:650; letter-spacing:-.02em; color:var(--gray-400);
+}
+.hot-th img {
+  position:absolute; inset:0; z-index:2; display:block; width:100%; height:100%;
+  object-fit:cover; object-position:50% 50%; border-radius:inherit;
+  font-size:0; color:transparent;
+}
+.hot-plat {
+  position:absolute; z-index:3; left:3px; bottom:3px; padding:0 4px;
+  border-radius:3px; background:rgba(255,255,255,.94); box-shadow:var(--ring-1);
+  font-size:8px; font-weight:650; line-height:1.55;
+}
+.hot-bd { min-width:0; }
+.hot-a {
+  display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden;
+  font-size:12.5px; font-weight:550; line-height:1.5;
+  text-decoration:none; color:var(--gray-900);
+}
+.hot-a:hover { text-decoration:underline; text-underline-offset:2px; text-decoration-thickness:1px; }
+.hot-a:focus-visible { outline:2px solid var(--accent-ring); outline-offset:3px; border-radius:var(--r1); }
+.hot-a svg { margin-left:4px; vertical-align:-1px; color:var(--a-text-4); }
+.hot-s {
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:1px 6px;
+  margin-top:4px; font-size:10px; color:var(--a-text-3);
+}
+.hot-r { font-variant-numeric:tabular-nums; font-weight:650; color:var(--a-text-4); }
+.hot-r.is-1 { color:var(--accent); }
+.plat { font-weight:570; }
+.plat--dy { color:var(--dy); }
+.plat--xhs { color:var(--xhs); }
+.hot-s .who {
+  max-width:12em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  color:var(--a-text-2);
+}
+.sep { color:var(--a-text-4); }
+.hot-m { font-variant-numeric:tabular-nums; }
+.hot-m b { font-weight:520; color:var(--a-text-2); }
+.hot-heat { text-align:right; font-size:var(--fs-12); font-weight:640; white-space:nowrap; padding-top:1px; }
+.hot-heat small { display:block; font-size:8.5px; font-weight:480; color:var(--a-text-4); letter-spacing:.02em; }
+.heatbar { display:block; height:3px; margin-top:5px; border-radius:var(--r-full); background:var(--gray-100); }
+.heatbar i { display:block; height:100%; border-radius:var(--r-full); background:var(--accent-2); }
+.kw-empty { margin:0; padding:var(--s5) 0; text-align:center; font-size:var(--fs-12); color:var(--a-text-4); }
+.kw-empty--inside { text-align:left; padding:var(--s3) 0 var(--s2); }
+
+/* ── 04 档期日历（WO-REPORT-NAV-SETTLE-R10-20261126）─────────────────
+   日历即全部：顶部 5 个月份条（2026-09 … 2027-01，radio + :checked，无 JS），
+   一次显示一个月，默认 = 打开页面时的当月（服务端渲染，每次打开重新算）。
+   格内条目固定三级：主行 平台小标 + 品牌·品类；次行 账号 + 结款徽标；
+   底行 类型 chip 左 + 金额右。同一天卡片等高，底行贴底。
+   左条一律实线（绿=已发布、红=未发布、灰=状态未填），没有虚线/点线/斜纹。
+   卡底 = 平台（抖音浅蓝紫 / 小红书浅红）；金额左槽 = 可选 order_type chip。
+   日历网格下、底部清单前有图例；<=720px 保留 7 列月历（日期 + 状态点），
+   月历下再跟「按天列表」，点日期锚点跳到当天并高亮 1.5s；
+   打印时 5 个月全部展开、卡底不印，图例文字照出。 */
+.sched-upd { margin:2px 0 8px; font-size:10px; line-height:1.6; color:var(--a-text-4); font-variant-numeric:tabular-nums; }
+
+.cal { position:relative;
+  --ev-dy-bg:#F1F0FB; --ev-xhs-bg:#FDF1F4; --ev-na-bg:#F7F6F3;
+  --ev-ink:#12120E; --ev-ink-2:#3A382F; --ev-ink-3:#55524A;
+  --pub-ok:#256B43; --pub-draft:#A32020; --pub-na:#8A857A;
+  --pb-dy-fg:#453783; --pb-dy-bg:#DCD8F5; --pb-xhs-fg:#7E1636; --pb-xhs-bg:#F6D6E0;
+  --ord-pf-fg:#1D4ED8; --ord-pf-bg:#E0E9FF; --ord-pf-bd:#2F5FD0;
+  --ord-ps-fg:#8F3E00; --ord-ps-bg:#FEE7CD; --ord-ps-bd:#A84300;
+  --lg-ink:#3A382F; --lg-ink-2:#55524A; --lg-bg:#FBFAF8; }
+.cal-r { position:absolute; width:1px; height:1px; margin:0; padding:0; opacity:0; pointer-events:none; }
+.cal-bar { display:flex; padding:0 0 9px; border-bottom:1px solid var(--a-line); }
+.cal-mos { display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:4px; width:100%; }
+.cal-mo-t { display:flex; align-items:baseline; justify-content:center; gap:1px; padding:5px 2px 4px; border-radius:var(--r2); font-family:var(--font-num); font-size:11px; font-weight:600; line-height:1.35; color:var(--a-text-2); font-variant-numeric:tabular-nums; cursor:pointer; white-space:nowrap; }
+.cal-mo-t i { font-style:normal; font-size:8px; font-weight:520; color:var(--a-text-4); letter-spacing:.02em; }
+.cal-mo-t b { font-size:11.5px; font-weight:650; }
+.cal-mo-t span { font-size:8px; font-weight:500; color:var(--a-text-4); }
+.cal-mo-t:hover { background:var(--gray-50); }
+.cal-mo-t:active { background:var(--gray-100); }
+
+.cal-p { display:none; padding-top:9px; }
+.cal-ph { margin:0 0 5px; font-size:11.5px; font-weight:650; letter-spacing:var(--tk-tight); font-variant-numeric:tabular-nums; }
+.cal-none { margin:0; padding:10px 0 14px; font-size:10.5px; color:var(--a-text-4); }
+.cal-print-yr { display:none; }
+
+/* calendar grid */
+.cal-wk, .cal-grid { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); }
+.cal-wk li { padding:0 5px 5px; font-size:9px; color:var(--a-text-4); letter-spacing:.04em; }
+.cal-wk li.is-we { color:var(--a-text-3); }
+.cal-grid { border-top:1px solid var(--a-line); border-left:1px solid var(--a-line-soft); }
+.cd { position:relative; min-width:0; min-height:70px; padding:3px 3px 5px; border-right:1px solid var(--a-line-soft); border-bottom:1px solid var(--a-line-soft); }
+.cd.is-we { background:var(--gray-25); }
+.cd.is-out .cd-d { color:var(--gray-300); }
+.cd-h { display:flex; align-items:center; gap:4px; min-height:18px; }
+.cd-d { display:inline-block; min-width:17px; padding:0 3px; border-radius:var(--r-full); text-align:center; font-family:var(--font-num); font-size:10.5px; font-weight:600; line-height:17px; color:var(--a-text-2); font-variant-numeric:tabular-nums; }
+.cd.is-today .cd-d { background:var(--gray-900); color:var(--gray-0); }
+.cd-date { display:none; }
+/* mobile-only: day anchor, status dots and the day list are hidden on desktop */
+.cd-jump, .cd-dots { display:none; }
+.cal-tl { display:none; }
+
+/* same-day cards are equal height; the bottom row always sits on the floor */
+.evs { list-style:none; margin:2px 0 0; padding:0; display:grid; grid-auto-rows:1fr; gap:2px; }
+.ev { min-width:0; min-height:0; display:flex; flex-direction:column;
+  padding:4px 5px 4px 7px; border-left:3px solid var(--pub-na); border-radius:5px;
+  background:var(--ev-na-bg); line-height:1.22; }
+.ev--dy { background:var(--ev-dy-bg); }
+.ev--xhs { background:var(--ev-xhs-bg); }
+/* 左条 = 发布状态；一律实线，只用颜色区分，不再用虚线/点线 */
+.ev--pub { border-left:3px solid var(--pub-ok); }
+.ev--draft { border-left:3px solid var(--pub-draft); }
+.ev--na { border-left:3px solid var(--pub-na); }
+
+/* level 1: platform 2-char marker + brand · category, exactly one line */
+.ev-main { display:block; min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-size:10.5px; color:var(--ev-ink); }
+.ev-main .pb { margin-right:3px; }
+.ev-name { font-weight:640; }
+.ev-cat { margin-left:3px; font-style:normal; font-size:8.5px; font-weight:500; color:var(--ev-ink-3); }
+
+/* level 2: account + settlement badge (only paid/unpaid) */
+.ev-sub { display:flex; align-items:center; gap:3px; min-width:0; margin-top:2px; }
+.ev-acct { flex:1 1 auto; min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-size:9px; color:var(--ev-ink-3); }
+.ev-sub .st { flex:none; }
+
+/* level 3: order chip left + amount right, same baseline, pinned to the bottom */
+.ev-m { display:flex; align-items:center; gap:3px; min-width:0; margin-top:auto; padding-top:3px; }
+.ev-m b { margin-left:auto; font-family:var(--font-num); font-size:10px; font-weight:640; font-variant-numeric:tabular-nums; white-space:nowrap; letter-spacing:-.01em; color:var(--ev-ink); }
+.ev-m b.is-dash { font-size:10px; font-weight:600; color:var(--ev-ink-3); }
+.ev-ord { flex:none; padding:0 3px; border:1px solid transparent; border-radius:3px; font-size:7.5px; font-weight:600; line-height:1.45; white-space:nowrap; }
+.ev-ord--pf { background:var(--ord-pf-bg); border-color:var(--ord-pf-bd); color:var(--ord-pf-fg); }
+.ev-ord--ps { background:var(--ord-ps-bg); border-color:var(--ord-ps-bd); color:var(--ord-ps-fg); }
+.pb { display:inline-block; padding:0 2px; border-radius:3px; background:var(--gray-100); font-size:7px; font-weight:600; line-height:1.45; color:var(--ev-ink-3); vertical-align:1px; }
+.pb--dy { background:var(--pb-dy-bg); color:var(--pb-dy-fg); box-shadow:inset 0 0 0 1px rgba(69,55,131,.22); }
+.pb--xhs { background:var(--pb-xhs-bg); color:var(--pb-xhs-fg); box-shadow:inset 0 0 0 1px rgba(126,22,54,.20); }
+
+/* settlement: text first, colour last */
+.st { display:inline-block; padding:0 3px; border-radius:var(--r-full); border:1px solid transparent; font-size:7.5px; font-weight:650; line-height:1.6; letter-spacing:.02em; white-space:nowrap; }
+.st--paid { background:rgba(255,255,255,.58); color:#33312A; border-color:rgba(12,12,9,.20); }
+.st--unpaid { background:rgba(255,255,255,.80); color:#141410; border-color:#3D3A31; }
+
+/* legend: left bar = publication status, card tint = platform */
+.cal-lg { margin:12px 0 0; padding:8px 10px; display:grid; gap:4px;
+  border:1px solid var(--a-line); border-radius:var(--r3); background:var(--lg-bg); }
+.cal-lg-r { display:flex; align-items:center; flex-wrap:wrap; gap:4px 12px;
+  font-size:10px; line-height:1.5; color:var(--lg-ink); }
+.cal-lg-r > b { flex:none; font-size:9.5px; font-weight:650; color:var(--lg-ink-2); letter-spacing:.02em; }
+.cal-lg-i { display:inline-flex; align-items:center; gap:4px; white-space:nowrap; }
+.cal-lg-bar { display:inline-block; width:4px; height:12px; border-radius:2px; background:var(--pub-na); }
+.cal-lg-bar--pub { background:var(--pub-ok); }
+.cal-lg-bar--draft { background:var(--pub-draft); }
+.cal-lg-bar--na { background:var(--pub-na); }
+.cal-lg-bg { display:inline-block; width:22px; height:14px; border-radius:2px;
+  background:var(--gray-100); border:1px solid var(--a-line-strong); }
+.cal-lg-bg--dy { background:var(--ev-dy-bg); border-color:var(--pb-dy-fg); }
+.cal-lg-bg--xhs { background:var(--ev-xhs-bg); border-color:var(--pb-xhs-fg); }
+
+/* the one fixed list: published · priced · payout not ticked (any month) */
+.cal-unpaid { margin-top:16px; padding-top:12px; border-top:1px solid var(--a-line); }
+.cal-unpaid-h { display:flex; align-items:baseline; gap:8px; }
+.cal-unpaid-h h3 { margin:0; font-size:11.5px; font-weight:650; letter-spacing:var(--tk-tight); }
+.cal-unpaid-h span { margin-left:auto; font-size:9px; color:var(--a-text-4); }
+.cal-unpaid-note { margin:2px 0 9px; font-size:9.5px; line-height:1.6; color:var(--a-text-4); }
+.cal-unpaid-empty { margin:0; padding:9px 11px; border-radius:var(--r3); background:var(--gray-25);
+  box-shadow:inset 0 0 0 1px var(--a-line-soft); font-size:10.5px; line-height:1.6;
+  color:var(--a-text-3); }
+.cal-unpaid-empty::before { content:"·"; margin-right:6px; color:var(--a-text-4); }
+.un-head, .un { display:grid; grid-template-columns:82px minmax(0,1fr) 126px 84px 58px; gap:0 10px; align-items:baseline; }
+.un-head { padding:0 0 5px; font-size:9px; color:var(--a-text-4); letter-spacing:.04em; }
+.un-head span:nth-child(4), .un-head span:last-child { text-align:right; }
+.uns { list-style:none; margin:0; padding:0; }
+.un { padding:7px 0 6px; border-top:1px solid var(--a-line-soft); }
+.un:first-child { border-top-color:var(--a-line); }
+.un-date { font-size:10.5px; font-weight:620; white-space:nowrap; }
+.un-date i { margin-left:4px; font-style:normal; font-size:9px; font-weight:500; color:var(--a-text-4); }
+.un-ad { display:flex; flex-direction:column; gap:1px; min-width:0; }
+.un-ad b { font-size:12px; font-weight:650; color:var(--gray-900); overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.un-ad i { font-style:normal; font-size:9px; color:var(--a-text-4); }
+.un-ad .ev-title { font-size:12px; }
+.un-ad .ev-bc { display:flex; align-items:baseline; gap:5px; }
+.un-ad .ev-bc b { font-size:10.5px; font-weight:600; color:var(--a-text-2); }
+.un-who { display:flex; align-items:center; gap:4px; min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-size:10.5px; color:var(--a-text-2); }
+.un-amt { justify-self:end; text-align:right; font-family:var(--font-num); font-size:12px; font-weight:640; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.un-amt.is-dash { font-size:11px; font-weight:600; color:var(--a-text-4); }
+.un .st { justify-self:end; }
+
+.sched-empty { margin:0; padding:var(--s5) 0; text-align:center; font-size:var(--fs-12); color:var(--a-text-4); }
+.sched-tip { margin:var(--s3) 0 0; font-size:10px; line-height:1.65; color:var(--a-text-4); }
+
+/* <=720px: 7 列月历恢复可见（日期 + 状态点），下面再跟按天列表。
+   桌面 .cd 里的卡片在手机上隐藏，列表卡用 .tlev 平行渲染，两套互不计数。 */
+@media (max-width:720px) {
+  .cal-mos { gap:3px; }
+  .cal-mo-t { padding:6px 1px; font-size:10px; }
+  .cal-mo-t i { font-size:7.5px; }
+  .cal-mo-t b { font-size:11px; }
+  .cal-mo-t span { font-size:7.5px; }
+
+  /* 7-column month grid */
+  .cal-wk { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); }
+  .cal-wk li { padding:0 0 5px; text-align:center; font-size:9.5px; letter-spacing:0; }
+  .cal-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr));
+    border-top:1px solid var(--a-line); border-left:1px solid var(--a-line-soft); }
+  .cd { display:block; min-height:42px; padding:3px 2px 4px;
+    border-right:1px solid var(--a-line-soft); border-bottom:1px solid var(--a-line-soft); }
+  .cd.is-out { display:block; }
+  .cd-h { display:block; min-height:0; margin:0; }
+  .cd-d { display:inline-block; min-width:0; padding:0; font-size:10.5px; line-height:16px; }
+  .cd-date { display:none; }
+  .cd-dots { display:flex; flex-wrap:wrap; align-items:center; gap:2px; max-width:100%; margin-top:1px; }
+  .cd-dot { display:block; width:4px; height:4px; border-radius:50%; }
+  .cd-dot--pub { background:var(--pub-ok); }
+  .cd-dot--draft { background:var(--pub-draft); }
+  .cd-dot--na { background:var(--pub-na); }
+  .cd-n { font-size:8px; font-weight:650; line-height:1; color:var(--a-text-3); }
+  .cd-jump { display:block; position:absolute; inset:0; z-index:2; border-radius:2px; -webkit-tap-highlight-color:transparent; }
+  .cd-jump:focus-visible { outline:2px solid var(--accent-ring); outline-offset:-2px; }
+  .cd .evs { display:none; }
+
+  /* day list under the grid */
+  .cal-tl { display:block; margin-top:10px; }
+  .cal-tl-cap { margin:0 0 2px; font-size:9px; line-height:1.5; color:var(--a-text-4); }
+  .tld { padding:9px 0 10px; border-top:1px solid var(--a-line-soft); scroll-margin-top:12px; }
+  .tld:target { animation:tldflash 1.5s ease-out 1; }
+  .tld-h { display:flex; align-items:baseline; gap:6px; margin-bottom:5px; color:var(--a-text-2); }
+  .tld-h b { font-family:var(--font-num); font-size:11px; font-weight:650; font-variant-numeric:tabular-nums; }
+  .tld-h span { font-size:9.5px; color:var(--a-text-4); }
+  .tld-h i { margin-left:auto; font-style:normal; font-size:9px; color:var(--a-text-4); }
+  .tld-cards { list-style:none; margin:0; padding:0; display:grid; gap:4px; }
+  .tlev { display:flex; flex-direction:column; min-width:0; padding:6px 8px 6px 11px;
+    border-left:3px solid var(--pub-na); border-radius:5px; background:var(--ev-na-bg); line-height:1.22; }
+  .tlev[data-plat="dy"] { background:var(--ev-dy-bg); }
+  .tlev[data-plat="xhs"] { background:var(--ev-xhs-bg); }
+  .tlev[data-pub="pub"] { border-left-color:var(--pub-ok); }
+  .tlev[data-pub="draft"] { border-left-color:var(--pub-draft); }
+  .tlev[data-pub="na"] { border-left-color:var(--pub-na); }
+  .ev-main { font-size:12px; }
+  .ev-cat { font-size:10px; }
+  .ev-acct { font-size:10px; }
+  .ev-sub { gap:6px; margin-top:2px; }
+  .pb { font-size:8px; }
+  .ev-m { padding-top:3px; }
+  .ev-m b { font-size:11.5px; }
+  .ev-m b.is-dash { font-size:11.5px; }
+  .ev-ord { font-size:8px; }
+  .st { font-size:9px; padding:0 5px; }
+  .cal-lg { padding:8px 9px; gap:5px; }
+  .cal-lg-r { font-size:9.5px; gap:3px 10px; }
+  .cal-lg-r > b { font-size:9px; }
+  .cal-unpaid-h span { display:none; }
+  .un-head { display:none; }
+  .un { grid-template-columns:auto minmax(0,1fr) auto; grid-template-areas:"date ad amt" "who who st"; gap:3px 8px; padding:9px 0 8px; }
+  .un-date { grid-area:date; }
+  .un-ad { grid-area:ad; }
+  .un-who { grid-area:who; }
+  .un-amt { grid-area:amt; font-size:11.5px; }
+  .un .st { grid-area:st; }
+}
+
+@keyframes tldflash {
+  0% { background:#FCEFCB; }
+  60% { background:#FCEFCB; }
+  100% { background:transparent; }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .cal-mo-t, .cal-yr { transition:none !important; }
+}
+
+/* print: all 5 months fully expanded, settlement + legend as text */
+@media print {
+  .cal-r, .cal-bar, .cal-tl { display:none !important; }
+  /* Print keeps the R8 day-by-day layout: readable full-width cards, no grid
+     chrome and no mobile dots. 5 panels still print in full. */
+  .cal-wk { display:none !important; }
+  .cal-grid { display:block !important; border:0; }
+  .cd { display:none !important; border:0; }
+  .cd.has { display:block !important; padding:10px 0 9px;
+    border-top:1px solid var(--a-line-soft); break-inside:avoid; }
+  .cd.is-out { display:none !important; }
+  .cd-h { min-height:0; margin-bottom:4px; }
+  .cd-d { display:none !important; }
+  .cd-date { display:block !important; padding:0; font-size:10.5px; font-weight:650;
+    color:var(--a-text-3); font-variant-numeric:tabular-nums; }
+  .cd-dots, .cd-jump { display:none !important; }
+  .cd .evs { display:grid !important; gap:4px; margin-top:3px; }
+  .cal-p { display:block !important; padding-top:0; margin-top:12px; border-top:1px solid var(--a-line); break-inside:auto; }
+  .cal-ph { margin:6px 0 4px; }
+  .cal-none { padding:4px 0 6px; }
+  .ev, .un, .cal-lg { break-inside:avoid; }
+  /* 打印不靠底色：卡底不印，左条一律实线保留颜色；图例文字照出。 */
+  .ev { background:transparent !important; }
+  .ev--pub, .ev--draft, .ev--na { border-left-style:solid !important; }
+  .cal-lg { background:transparent !important; }
+  .cal-lg-bar, .cal-lg-bg { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+  .st { background:transparent !important; color:var(--gray-900) !important; border:1px solid var(--gray-600) !important; }
+  .st--unpaid { border-width:1.5px !important; }
+  .card { box-shadow:none; }
+}
+
+/* ── 页脚 ───────────────────────────────────────────────── */
+.foot {
+  margin-top:var(--s6); padding-top:var(--s4); border-top:1px solid var(--a-line);
+  font-size:var(--fs-10); color:var(--a-text-4); line-height:1.7;
+}
+.foot b { font-weight:560; color:var(--a-text-3); }
+
+/* ── 390 / 小屏 ─────────────────────────────────────────── */
+@media (max-width:560px) {
+  .page { padding:22px 14px 44px; }
+  .hero h1 { font-size:26px; }
+  .meta { font-size:var(--fs-12); }
+  .ov { padding:var(--s4) var(--s4) var(--s4); }
+  .ov-main { grid-template-columns:1fr; gap:var(--s4); align-items:start; }
+  .ov-hero-v { font-size:44px; }
+  .cmp-r { grid-template-columns:54px minmax(0,1fr) 52px 48px; gap:7px; }
+  .card { padding:var(--s4); }
+  .sec-n { flex:0 0 100%; margin-left:0; }
+  .stage-sum { padding:10px; gap:10px; }
+  .stage-legend { margin-left:0; flex:0 0 100%; }
+  .funnel { grid-template-columns:1fr; gap:var(--s3); }
+  .work-h { gap:6px; }
+  .work-music { max-width:120px; }
+  .work-stats { gap:14px; }
+  .wstat b { font-size:17px; }
+  .sugs li { grid-template-columns:26px minmax(0,1fr); gap:8px; }
+  .hot { grid-template-columns:52px minmax(0,1fr); gap:3px 10px; padding:9px 0; align-items:start; }
+  .hot-th { grid-row:1 / span 2; }
+  .hot-heat { grid-column:2; margin-top:1px; text-align:left; font-size:var(--fs-11); }
+  .hot-heat small { display:inline; margin-left:4px; }
+  .hot-heat .heatbar { max-width:170px; margin-top:4px; }
+  .hot-s .who { max-width:9em; }
+
+}
+
+@media (prefers-reduced-motion:reduce) {
+  * { transition:none !important; animation:none !important; }
+}
+
+/* ── 顶栏三档导航（WO-REPORT-UNPAID-SCOPE-R12-20261126）──────────────────────
+   顺序固定：档期表及款项 → 热点 → 周报（与正文 01–05 编号顺序一致）。
+   点击靠原生锚点 + CSS smooth scroll；落点用 scroll-margin-top 避开吸顶栏。
+   当前档高亮 = :target / :has()，页面仍是 0 个 script；打印隐藏。 */
+html { scroll-behavior:smooth; }
+.rn {
+  position:sticky; top:0; z-index:40;
+  display:flex; align-items:center; gap:10px;
+  margin:0 0 var(--s4); padding:7px 8px;
+  background:rgba(244,244,241,.94);
+  -webkit-backdrop-filter:saturate(1.2) blur(8px); backdrop-filter:saturate(1.2) blur(8px);
+  border-radius:var(--r4);
+  box-shadow:var(--v1-ring), 0 1px 2px -1px rgba(12,12,9,.06);
+}
+.rn-k { margin:0 0 0 4px; flex:none; font-size:9px; font-weight:650;
+  letter-spacing:var(--tk-caps); color:var(--a-text-4); }
+.rn-l { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px;
+  flex:1 1 auto; min-width:0; }
+.rn-a {
+  display:flex; flex-direction:column; justify-content:center; gap:1px;
+  min-width:0; min-height:44px; padding:5px 9px;
+  border-radius:var(--r3); text-decoration:none; color:var(--a-text-2);
+  box-shadow:inset 0 0 0 1px var(--a-line-soft);
+  transition:background var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+}
+.rn-a b { font-size:12px; font-weight:650; line-height:1.25; white-space:nowrap;
+  letter-spacing:var(--tk-tight); }
+.rn-a small { font-size:8.5px; line-height:1.3; color:var(--a-text-4); white-space:nowrap;
+  overflow:hidden; text-overflow:ellipsis; }
+.rn-a:hover { background:var(--gray-100); color:var(--a-text-1); }
+.rn-a:focus-visible { outline:2px solid var(--accent-ring); outline-offset:1px; }
+/* 当前档常亮：URL hash 指向哪一段，哪一档就是深底（无脚本） */
+main:has(#sec-sched:target) .rn-a[href="#sec-sched"],
+main:has(#cal-unpaid:target) .rn-a[href="#sec-sched"],
+main:has(#sec-hot:target) .rn-a[href="#sec-hot"],
+main:has(#sec-detail:target) .rn-a[href="#sec-detail"] {
+  background:var(--gray-900); color:var(--gray-0);
+  box-shadow:inset 0 0 0 1px var(--gray-900);
+}
+main:has(#sec-sched:target) .rn-a[href="#sec-sched"] small,
+main:has(#cal-unpaid:target) .rn-a[href="#sec-sched"] small,
+main:has(#sec-hot:target) .rn-a[href="#sec-hot"] small,
+main:has(#sec-detail:target) .rn-a[href="#sec-detail"] small { color:rgba(255,255,255,.70); }
+/* 页内其它锚点（手机点日期跳 t-YYYY-MM-DD）仍算第一档 */
+main:has(:target):not(:has(#sec-sched:target)):not(:has(#cal-unpaid:target)):not(:has(#sec-hot:target)):not(:has(#sec-detail:target)) .rn-a[href="#sec-sched"] {
+  background:var(--gray-900); color:var(--gray-0);
+  box-shadow:inset 0 0 0 1px var(--gray-900);
+}
+main:has(:target):not(:has(#sec-sched:target)):not(:has(#cal-unpaid:target)):not(:has(#sec-hot:target)):not(:has(#sec-detail:target)) .rn-a[href="#sec-sched"] small { color:rgba(255,255,255,.70); }
+/* 打开时没有 hash：页面停在顶部，默认亮「档期表及款项」 */
+main:not(:has(:target)) .rn-a[href="#sec-sched"] {
+  background:var(--gray-900); color:var(--gray-0);
+  box-shadow:inset 0 0 0 1px var(--gray-900);
+}
+main:not(:has(:target)) .rn-a[href="#sec-sched"] small { color:rgba(255,255,255,.70); }
+
+#sec-sched, #sec-hot, #sec-detail, #cal-unpaid { scroll-margin-top:72px; }
+/* 手机点日期跳到按天列表时，也要落在吸顶栏下面 */
+.cal .tld { scroll-margin-top:72px; }
+
+@media (max-width:560px) {
+  .rn { gap:6px; padding:6px; margin-bottom:var(--s3); }
+  .rn-k { display:none; }
+  .rn-a { min-height:48px; padding:5px 7px; }
+  .rn-a b { font-size:11px; }
+  .rn-a small { font-size:8px; }
+}
+@media print { .rn { display:none !important; } }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+
+#cm-2026-09:checked~#cp-2026-09{display:block}#cm-2026-09:checked~.cal-bar .cal-mo-t[for="cm-2026-09"]{background:var(--gray-900);color:var(--gray-0)}#cm-2026-09:checked~.cal-bar .cal-mo-t[for="cm-2026-09"] i,#cm-2026-09:checked~.cal-bar .cal-mo-t[for="cm-2026-09"] span{color:rgba(255,255,255,.72)}#cm-2026-09:focus-visible~.cal-bar .cal-mo-t[for="cm-2026-09"]{outline:2px solid var(--accent-ring);outline-offset:1px}#cm-2026-10:checked~#cp-2026-10{display:block}#cm-2026-10:checked~.cal-bar .cal-mo-t[for="cm-2026-10"]{background:var(--gray-900);color:var(--gray-0)}#cm-2026-10:checked~.cal-bar .cal-mo-t[for="cm-2026-10"] i,#cm-2026-10:checked~.cal-bar .cal-mo-t[for="cm-2026-10"] span{color:rgba(255,255,255,.72)}#cm-2026-10:focus-visible~.cal-bar .cal-mo-t[for="cm-2026-10"]{outline:2px solid var(--accent-ring);outline-offset:1px}#cm-2026-11:checked~#cp-2026-11{display:block}#cm-2026-11:checked~.cal-bar .cal-mo-t[for="cm-2026-11"]{background:var(--gray-900);color:var(--gray-0)}#cm-2026-11:checked~.cal-bar .cal-mo-t[for="cm-2026-11"] i,#cm-2026-11:checked~.cal-bar .cal-mo-t[for="cm-2026-11"] span{color:rgba(255,255,255,.72)}#cm-2026-11:focus-visible~.cal-bar .cal-mo-t[for="cm-2026-11"]{outline:2px solid var(--accent-ring);outline-offset:1px}#cm-2026-12:checked~#cp-2026-12{display:block}#cm-2026-12:checked~.cal-bar .cal-mo-t[for="cm-2026-12"]{background:var(--gray-900);color:var(--gray-0)}#cm-2026-12:checked~.cal-bar .cal-mo-t[for="cm-2026-12"] i,#cm-2026-12:checked~.cal-bar .cal-mo-t[for="cm-2026-12"] span{color:rgba(255,255,255,.72)}#cm-2026-12:focus-visible~.cal-bar .cal-mo-t[for="cm-2026-12"]{outline:2px solid var(--accent-ring);outline-offset:1px}#cm-2027-01:checked~#cp-2027-01{display:block}#cm-2027-01:checked~.cal-bar .cal-mo-t[for="cm-2027-01"]{background:var(--gray-900);color:var(--gray-0)}#cm-2027-01:checked~.cal-bar .cal-mo-t[for="cm-2027-01"] i,#cm-2027-01:checked~.cal-bar .cal-mo-t[for="cm-2027-01"] span{color:rgba(255,255,255,.72)}#cm-2027-01:focus-visible~.cal-bar .cal-mo-t[for="cm-2027-01"]{outline:2px solid var(--accent-ring);outline-offset:1px}
+</style>
+<style id="dm-demo">
+/* 演示层（只在本页）：模板 CSS 未改，这里只给新增块用 */
+.dm-flag{margin:12px 0 0}
+.dm-flag span{display:inline-flex;align-items:center;padding:3px 10px;border:1px solid var(--a-line-strong);
+  border-radius:var(--r-full);background:var(--gray-25);font-size:10px;letter-spacing:.06em;color:var(--a-text-2)}
+.dm-sched-sum{margin:7px 0 0;font-size:10px;color:var(--a-text-3)}
+.dm-sched-sum b{font-weight:640;color:var(--a-text-1)}
+.dm-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:1px;margin:18px 0 0;
+  background:var(--a-line);border:1px solid var(--a-line);border-radius:10px;overflow:hidden}
+.dm-kpi{margin:0;padding:10px 12px;background:var(--gray-0)}
+.dm-kpi dt{font-size:10px;color:var(--a-text-4);letter-spacing:.04em}
+.dm-kpi dd{margin:3px 0 0;font-size:16px;font-weight:640;letter-spacing:-.01em;white-space:nowrap}
+.dm-kpi dd small{display:block;margin-top:1px;font-size:9.5px;font-weight:500;color:var(--a-text-3);letter-spacing:0}
+@media (max-width:560px){.dm-kpis{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .dm-kpi{padding:8px 5px}.dm-kpi dt{font-size:9px}
+  .dm-kpi dd{font-size:13px}.dm-kpi dd small{font-size:8.5px}}
+@media (max-width:430px){.dm-kpi dd{font-size:15px}}
+.dm-metrics{margin:2px 0 0;border-top:1px solid var(--a-line)}
+.dm-mh,.dm-mr{display:grid;grid-template-columns:minmax(0,1fr) 96px 96px 88px;gap:0 10px;align-items:baseline}
+.dm-mh{padding:8px 0 6px;font-size:9px;color:var(--a-text-4);letter-spacing:.04em;border-bottom:1px solid var(--a-line-soft)}
+.dm-mh span:not(:first-child),.dm-mr span,.dm-mr b{text-align:right}
+.dm-mr{padding:9px 0;border-bottom:1px solid var(--a-line-soft);font-size:12px}
+.dm-mr:last-child{border-bottom:0}
+.dm-mr .dm-ml{font-size:11px;color:var(--a-text-2);text-align:left}
+.dm-mr b{font-weight:640;font-size:13px}
+.dm-mr .dm-prev{font-size:11px;color:var(--a-text-3)}
+.dm-mr .dm-d{font-size:10.5px;font-weight:600}
+.dm-mr .dm-d.up{color:#256B43}
+.dm-mr .dm-d.down{color:#A32020}
+@media (max-width:560px){
+  .dm-mh,.dm-mr{grid-template-columns:minmax(0,1fr) 74px 72px 62px;gap:0 6px}
+  .dm-mr{font-size:11px}.dm-mr b{font-size:12px}
+}
+.dm-note{margin:8px 0 0;padding-left:10px;border-left:2px solid var(--a-line-strong);
+  font-size:11.5px;line-height:1.75;color:var(--a-text-2)}
+.dm-sum{margin:8px 0 0;font-size:10.5px;color:var(--a-text-3)}
+.dm-sum b{font-size:14px;font-weight:650;color:var(--gray-900)}
+.dm-heat{font-size:9px;color:var(--a-text-4)}
+.dm-foot{margin-top:6px}
+/* 「今天」黑胶囊在两位数日期会裁字（模板 .cd-d 的 min-width 含 padding），只补这一处 */
+.cd.is-today .cd-d{min-width:21px;padding:0 4px;box-sizing:border-box}
+
+.dm-foot b{font-weight:650}
+</style>
+</head>
+<body>
+
+<main class="page">
+  <header class="hero">
+    <div class="brand"><i aria-hidden="true"></i><span>人间美事 · 达人数据周报</span></div>
+    <p class="dm-flag"><span>案例演示 · 数据为虚构示例</span></p>
+    <h1>小满</h1>
+    <div class="meta">
+      <span class="period">2026-11-01 ~ 2026-11-30</span>
+      <span class="dot" aria-hidden="true">·</span>
+      <span>本期数据</span>
+    </div>
+    <p class="sub">本期 10 条作品 · 累计 132 条 · 数据每周一更新</p>
+    
+  </header>
+
+  <nav class="rn" aria-label="页面分区">
+    <span class="rn-k" aria-hidden="true">分区</span>
+    <div class="rn-l">
+      <a class="rn-a" href="#sec-sched"><b>档期表及款项</b><small>日历 · 未结算</small></a>
+      <a class="rn-a" href="#sec-hot"><b>热点</b><small>关键词 · 作品</small></a>
+      <a class="rn-a" href="#sec-detail"><b>周报</b><small>概览 · 指标</small></a>
+    </div>
+  </nav>
+
+  <section class="card" id="sec-sched" aria-labelledby="hSched">
+    <div class="sec-h">
+      <span class="sec-i">01</span>
+      <h2 id="hSched">档期日历</h2>
+      <span class="sec-n">默认当月 · 点月份切换</span>
+    </div>
+    <p class="dm-sched-sum">本月 <b>10</b> 条商单 · 已发布 <b>7</b> · 未发布 <b>3</b></p>
+    <p class="sched-upd">数据更新于 2026-11-27 09:30</p>
+    <div class="cal"><input class="cal-r" type="radio" name="cal-m" id="cm-2026-09"><input class="cal-r" type="radio" name="cal-m" id="cm-2026-10"><input class="cal-r" type="radio" name="cal-m" id="cm-2026-11" checked><input class="cal-r" type="radio" name="cal-m" id="cm-2026-12"><input class="cal-r" type="radio" name="cal-m" id="cm-2027-01"><div class="cal-bar"><div class="cal-mos" role="group" aria-label="月份"><label class="cal-mo-t" for="cm-2026-09"><i>2026年</i><b>9</b><span>月</span></label><label class="cal-mo-t" for="cm-2026-10"><i>2026年</i><b>10</b><span>月</span></label><label class="cal-mo-t" for="cm-2026-11"><i>2026年</i><b>11</b><span>月</span></label><label class="cal-mo-t" for="cm-2026-12"><i>2026年</i><b>12</b><span>月</span></label><label class="cal-mo-t" for="cm-2027-01"><i>2027年</i><b>1</b><span>月</span></label></div></div><section class="cal-p" id="cp-2026-09" aria-label="2026 年 9 月"><h3 class="cal-ph">2026 年 9 月</h3><ol class="cal-wk" aria-hidden="true"><li class="">周一</li><li class="">周二</li><li class="">周三</li><li class="">周四</li><li class="">周五</li><li class="is-we">周六</li><li class="is-we">周日</li></ol><ol class="cal-grid" aria-label="2026 年 9 月"><li class="cd is-out"><span class="cd-h"><span class="cd-d">31</span></span></li><li class="cd" data-date="2026-09-01"><span class="cd-h"><span class="cd-d">1</span><span class="cd-date">09-01 周二</span></span></li><li class="cd" data-date="2026-09-02"><span class="cd-h"><span class="cd-d">2</span><span class="cd-date">09-02 周三</span></span></li><li class="cd" data-date="2026-09-03"><span class="cd-h"><span class="cd-d">3</span><span class="cd-date">09-03 周四</span></span></li><li class="cd" data-date="2026-09-04"><span class="cd-h"><span class="cd-d">4</span><span class="cd-date">09-04 周五</span></span></li><li class="cd is-we" data-date="2026-09-05"><span class="cd-h"><span class="cd-d">5</span><span class="cd-date">09-05 周六</span></span></li><li class="cd is-we" data-date="2026-09-06"><span class="cd-h"><span class="cd-d">6</span><span class="cd-date">09-06 周日</span></span></li><li class="cd" data-date="2026-09-07"><span class="cd-h"><span class="cd-d">7</span><span class="cd-date">09-07 周一</span></span></li><li class="cd" data-date="2026-09-08"><span class="cd-h"><span class="cd-d">8</span><span class="cd-date">09-08 周二</span></span></li><li class="cd" data-date="2026-09-09"><span class="cd-h"><span class="cd-d">9</span><span class="cd-date">09-09 周三</span></span></li><li class="cd" data-date="2026-09-10"><span class="cd-h"><span class="cd-d">10</span><span class="cd-date">09-10 周四</span></span></li><li class="cd" data-date="2026-09-11"><span class="cd-h"><span class="cd-d">11</span><span class="cd-date">09-11 周五</span></span></li><li class="cd is-we" data-date="2026-09-12"><span class="cd-h"><span class="cd-d">12</span><span class="cd-date">09-12 周六</span></span></li><li class="cd is-we" data-date="2026-09-13"><span class="cd-h"><span class="cd-d">13</span><span class="cd-date">09-13 周日</span></span></li><li class="cd" data-date="2026-09-14"><span class="cd-h"><span class="cd-d">14</span><span class="cd-date">09-14 周一</span></span></li><li class="cd" data-date="2026-09-15"><span class="cd-h"><span class="cd-d">15</span><span class="cd-date">09-15 周二</span></span></li><li class="cd" data-date="2026-09-16"><span class="cd-h"><span class="cd-d">16</span><span class="cd-date">09-16 周三</span></span></li><li class="cd" data-date="2026-09-17"><span class="cd-h"><span class="cd-d">17</span><span class="cd-date">09-17 周四</span></span></li><li class="cd" data-date="2026-09-18"><span class="cd-h"><span class="cd-d">18</span><span class="cd-date">09-18 周五</span></span></li><li class="cd is-we" data-date="2026-09-19"><span class="cd-h"><span class="cd-d">19</span><span class="cd-date">09-19 周六</span></span></li><li class="cd is-we" data-date="2026-09-20"><span class="cd-h"><span class="cd-d">20</span><span class="cd-date">09-20 周日</span></span></li><li class="cd" data-date="2026-09-21"><span class="cd-h"><span class="cd-d">21</span><span class="cd-date">09-21 周一</span></span></li><li class="cd" data-date="2026-09-22"><span class="cd-h"><span class="cd-d">22</span><span class="cd-date">09-22 周二</span></span></li><li class="cd" data-date="2026-09-23"><span class="cd-h"><span class="cd-d">23</span><span class="cd-date">09-23 周三</span></span></li><li class="cd" data-date="2026-09-24"><span class="cd-h"><span class="cd-d">24</span><span class="cd-date">09-24 周四</span></span></li><li class="cd" data-date="2026-09-25"><span class="cd-h"><span class="cd-d">25</span><span class="cd-date">09-25 周五</span></span></li><li class="cd is-we" data-date="2026-09-26"><span class="cd-h"><span class="cd-d">26</span><span class="cd-date">09-26 周六</span></span></li><li class="cd is-we" data-date="2026-09-27"><span class="cd-h"><span class="cd-d">27</span><span class="cd-date">09-27 周日</span></span></li><li class="cd" data-date="2026-09-28"><span class="cd-h"><span class="cd-d">28</span><span class="cd-date">09-28 周一</span></span></li><li class="cd" data-date="2026-09-29"><span class="cd-h"><span class="cd-d">29</span><span class="cd-date">09-29 周二</span></span></li><li class="cd" data-date="2026-09-30"><span class="cd-h"><span class="cd-d">30</span><span class="cd-date">09-30 周三</span></span></li><li class="cd is-out"><span class="cd-h"><span class="cd-d">1</span></span></li><li class="cd is-out"><span class="cd-h"><span class="cd-d">2</span></span></li><li class="cd is-out"><span class="cd-h"><span class="cd-d">3</span></span></li><li class="cd is-out"><span class="cd-h"><span class="cd-d">4</span></span></li></ol><p class="cal-none">本月无排期</p></section><section class="cal-p" id="cp-2026-10" aria-label="2026 年 10 月"><h3 class="cal-ph">2026 年 10 月</h3><ol class="cal-wk" aria-hidden="true"><li class="">周一</li><li class="">周二</li><li class="">周三</li><li class="">周四</li><li class="">周五</li><li class="is-we">周六</li><li class="is-we">周日</li></ol><ol class="cal-grid" aria-label="2026 年 10 月"><li class="cd is-out"><span class="cd-h"><span class="cd-d">28</span></span></li><li class="cd is-out"><span class="cd-h"><span class="cd-d">29</span></span></li><li class="cd is-out"><span class="cd-h"><span class="cd-d">30</span></span></li><li class="cd" data-date="2026-10-01"><span class="cd-h"><span class="cd-d">1</span><span class="cd-date">10-01 周四</span></span></li><li class="cd" data-date="2026-10-02"><span class="cd-h"><span class="cd-d">2</span><span class="cd-date">10-02 周五</span></span></li><li class="cd is-we" data-date="2026-10-03"><span class="cd-h"><span class="cd-d">3</span><span class="cd-date">10-03 周六</span></span></li><li class="cd is-we" data-date="2026-10-04"><span class="cd-h"><span class="cd-d">4</span><span class="cd-date">10-04 周日</span></span></li><li class="cd" data-date="2026-10-05"><span class="cd-h"><span class="cd-d">5</span><span class="cd-date">10-05 周一</span></span></li><li class="cd" data-date="2026-10-06"><span class="cd-h"><span class="cd-d">6</span><span class="cd-date">10-06 周二</span></span></li><li class="cd" data-date="2026-10-07"><span class="cd-h"><span class="cd-d">7</span><span class="cd-date">10-07 周三</span></span></li><li class="cd" data-date="2026-10-08"><span class="cd-h"><span class="cd-d">8</span><span class="cd-date">10-08 周四</span></span></li><li class="cd" data-date="2026-10-09"><span class="cd-h"><span class="cd-d">9</span><span class="cd-date">10-09 周五</span></span></li><li class="cd is-we" data-date="2026-10-10"><span class="cd-h"><span class="cd-d">10</span><span class="cd-date">10-10 周六</span></span></li><li class="cd is-we" data-date="2026-10-11"><span class="cd-h"><span class="cd-d">11</span><span class="cd-date">10-11 周日</span></span></li><li class="cd" data-date="2026-10-12"><span class="cd-h"><span class="cd-d">12</span><span class="cd-date">10-12 周一</span></span></li><li class="cd" data-date="2026-10-13"><span class="cd-h"><span class="cd-d">13</span><span class="cd-date">10-13 周二</span></span></li><li class="cd" data-date="2026-10-14"><span class="cd-h"><span class="cd-d">14</span><span class="cd-date">10-14 周三</span></span></li><li class="cd" data-date="2026-10-15"><span class="cd-h"><span class="cd-d">15</span><span class="cd-date">10-15 周四</span></span></li><li class="cd" data-date="2026-10-16"><span class="cd-h"><span class="cd-d">16</span><span class="cd-date">10-16 周五</span></span></li><li class="cd is-we" data-date="2026-10-17"><span class="cd-h"><span class="cd-d">17</span><span class="cd-date">10-17 周六</span></span></li><li class="cd is-we" data-date="2026-10-18"><span class="cd-h"><span class="cd-d">18</span><span class="cd-date">10-18 周日</span></span></li><li class="cd" data-date="2026-10-19"><span class="cd-h"><span class="cd-d">19</span><span class="cd-date">10-19 周一</span></span></li><li class="cd" data-date="2026-10-20"><span class="cd-h"><span class="cd-d">20</span><span class="cd-date">10-20 周二</span></span></li><li class="cd" data-date="2026-10-21"><span class="cd-h"><span class="cd-d">21</span><span class="cd-date">10-21 周三</span></span></li><li class="cd" data-date="2026-10-22"><span class="cd-h"><span class="cd-d">22</span><span class="cd-date">10-22 周四</span></span></li><li class="cd" data-date="2026-10-23"><span class="cd-h"><span class="cd-d">23</span><span class="cd-date">10-23 周五</span></span></li><li class="cd is-we" data-date="2026-10-24"><span class="cd-h"><span class="cd-d">24</span><span class="cd-date">10-24 周六</span></span></li><li class="cd is-we" data-date="2026-10-25"><span class="cd-h"><span class="cd-d">25</span><span class="cd-date">10-25 周日</span></span></li><li class="cd" data-date="2026-10-26"><span class="cd-h"><span class="cd-d">26</span><span class="cd-date">10-26 周一</span></span></li><li class="cd" data-date="2026-10-27"><span class="cd-h"><span class="cd-d">27</span><span class="cd-date">10-27 周二</span></span></li><li class="cd" data-date="2026-10-28"><span class="cd-h"><span class="cd-d">28</span><span class="cd-date">10-28 周三</span></span></li><li class="cd" data-date="2026-10-29"><span class="cd-h"><span class="cd-d">29</span><span class="cd-date">10-29 周四</span></span></li><li class="cd" data-date="2026-10-30"><span class="cd-h"><span class="cd-d">30</span><span class="cd-date">10-30 周五</span></span></li><li class="cd is-we" data-date="2026-10-31"><span class="cd-h"><span class="cd-d">31</span><span class="cd-date">10-31 周六</span></span></li><li class="cd is-out"><span class="cd-h"><span class="cd-d">1</span></span></li></ol><p class="cal-none">本月无排期</p></section><section class="cal-p" id="cp-2026-11" aria-label="2026 年 11 月"><h3 class="cal-ph">2026 年 11 月</h3><ol class="cal-wk" aria-hidden="true"><li class="">周一</li><li class="">周二</li><li class="">周三</li><li class="">周四</li><li class="">周五</li><li class="is-we">周六</li><li class="is-we">周日</li></ol><ol class="cal-grid" aria-label="2026 年 11 月"><li class="cd is-out"><span class="cd-h"><span class="cd-d">26</span></span></li><li class="cd is-out"><span class="cd-h"><span class="cd-d">27</span></span></li><li class="cd is-out"><span class="cd-h"><span class="cd-d">28</span></span></li><li class="cd is-out"><span class="cd-h"><span class="cd-d">29</span></span></li><li class="cd is-out"><span class="cd-h"><span class="cd-d">30</span></span></li><li class="cd is-out"><span class="cd-h"><span class="cd-d">31</span></span></li><li class="cd is-we" data-date="2026-11-01"><span class="cd-h"><span class="cd-d">1</span><span class="cd-date">11-01 周日</span></span></li><li class="cd" data-date="2026-11-02"><span class="cd-h"><span class="cd-d">2</span><span class="cd-date">11-02 周一</span></span></li><li class="cd has" data-date="2026-11-03"><a class="cd-jump" href="#t-2026-11-03" aria-label="11 月 3 日，1 条：已发布 1，跳到当天列表"></a><span class="cd-h"><span class="cd-d">3</span><span class="cd-dots" aria-hidden="true"><i class="cd-dot cd-dot--pub"></i></span><span class="cd-date">11-03 周二</span></span><ol class="evs"><li class="ev ev--dy ev--pub" data-rid="demo-01"><span class="ev-main" title="栖木 · 护肤"><span class="pb pb--dy">抖音</span><b class="ev-name">栖木</b><i class="ev-cat">护肤</i></span><span class="ev-sub"><span class="ev-acct">小满</span><span class="st st--unpaid">未结款</span></span><span class="ev-m"><span class="ev-ord ev-ord--pf">平台单</span><b class="num">¥12,800</b></span></li></ol></li><li class="cd" data-date="2026-11-04"><span class="cd-h"><span class="cd-d">4</span><span class="cd-date">11-04 周三</span></span></li><li class="cd has" data-date="2026-11-05"><a class="cd-jump" href="#t-2026-11-05" aria-label="11 月 5 日，1 条：已发布 1，跳到当天列表"></a><span class="cd-h"><span class="cd-d">5</span><span class="cd-dots" aria-hidden="true"><i class="cd-dot cd-dot--pub"></i></span><span class="cd-date">11-05 周四</span></span><ol class="evs"><li class="ev ev--xhs ev--pub" data-rid="demo-02"><span class="ev-main" title="雾屿 · 香水"><span class="pb pb--xhs">小红书</span><b class="ev-name">雾屿</b><i class="ev-cat">香水</i></span><span class="ev-sub"><span class="ev-acct">小满</span><span class="st st--paid">已结款</span></span><span class="ev-m"><span class="ev-ord ev-ord--ps">私单</span><b class="num">¥6,600</b></span></li></ol></li><li class="cd" data-date="2026-11-06"><span class="cd-h"><span class="cd-d">6</span><span class="cd-date">11-06 周五</span></span></li><li class="cd is-we has" data-date="2026-11-07"><a class="cd-jump" href="#t-2026-11-07" aria-label="11 月 7 日，1 条：已发布 1，跳到当天列表"></a><span class="cd-h"><span class="cd-d">7</span><span class="cd-dots" aria-hidden="true"><i class="cd-dot cd-dot--pub"></i></span><span class="cd-date">11-07 周六</span></span><ol class="evs"><li class="ev ev--dy ev--pub" data-rid="demo-03"><span class="ev-main" title="半坡 · 食品"><span class="pb pb--dy">抖音</span><b class="ev-name">半坡</b><i class="ev-cat">食品</i></span><span class="ev-sub"><span class="ev-acct">小满</span><span class="st st--paid">已结款</span></span><span class="ev-m"><span class="ev-ord ev-ord--pf">平台单</span><b class="num">¥4,850</b></span></li></ol></li><li class="cd is-we" data-date="2026-11-08"><span class="cd-h"><span class="cd-d">8</span><span class="cd-date">11-08 周日</span></span></li><li class="cd" data-date="2026-11-09"><span class="cd-h"><span class="cd-d">9</span><span class="cd-date">11-09 周一</span></span></li><li class="cd has" data-date="2026-11-10"><a class="cd-jump" href="#t-2026-11-10" aria-label="11 月 10 日，1 条：已发布 1，跳到当天列表"></a><span class="cd-h"><span class="cd-d">10</span><span class="cd-dots" aria-hidden="true"><i class="cd-dot cd-dot--pub"></i></span><span class="cd-date">11-10 周二</span></span><ol class="evs"><li class="ev ev--dy ev--pub" data-rid="demo-04"><span class="ev-main" title="野柿 · 服饰"><span class="pb pb--dy">抖音</span><b class="ev-name">野柿</b><i class="ev-cat">服饰</i></span><span class="ev-sub"><span class="ev-acct">小满</span><span class="st st--paid">已结款</span></span><span class="ev-m"><span class="ev-ord ev-ord--pf">平台单</span><b class="num">¥15,200</b></span></li></ol></li><li class="cd" data-date="2026-11-11"><span class="cd-h"><span class="cd-d">11</span><span class="cd-date">11-11 周三</span></span></li><li class="cd has" data-date="2026-11-12"><a class="cd-jump" href="#t-2026-11-12" aria-label="11 月 12 日，1 条：已发布 1，跳到当天列表"></a><span class="cd-h"><span class="cd-d">12</span><span class="cd-dots" aria-hidden="true"><i class="cd-dot cd-dot--pub"></i></span><span class="cd-date">11-12 周四</span></span><ol class="evs"><li class="ev ev--xhs ev--pub" data-rid="demo-05"><span class="ev-main" title="拾光 · 家居"><span class="pb pb--xhs">小红书</span><b class="ev-name">拾光</b><i class="ev-cat">家居</i></span><span class="ev-sub"><span class="ev-acct">小满</span><span class="st st--paid">已结款</span></span><span class="ev-m"><span class="ev-ord ev-ord--ps">私单</span><b class="num">¥3,650</b></span></li></ol></li><li class="cd" data-date="2026-11-13"><span class="cd-h"><span class="cd-d">13</span><span class="cd-date">11-13 周五</span></span></li><li class="cd is-we" data-date="2026-11-14"><span class="cd-h"><span class="cd-d">14</span><span class="cd-date">11-14 周六</span></span></li><li class="cd is-we has" data-date="2026-11-15"><a class="cd-jump" href="#t-2026-11-15" aria-label="11 月 15 日，1 条：已发布 1，跳到当天列表"></a><span class="cd-h"><span class="cd-d">15</span><span class="cd-dots" aria-hidden="true"><i class="cd-dot cd-dot--pub"></i></span><span class="cd-date">11-15 周日</span></span><ol class="evs"><li class="ev ev--dy ev--pub" data-rid="demo-06"><span class="ev-main" title="MORII 森屿 · 洗护"><span class="pb pb--dy">抖音</span><b class="ev-name">MORII 森屿</b><i class="ev-cat">洗护</i></span><span class="ev-sub"><span class="ev-acct">小满</span><span class="st st--unpaid">未结款</span></span><span class="ev-m"><span class="ev-ord ev-ord--pf">平台单</span><b class="num">¥9,400</b></span></li></ol></li><li class="cd" data-date="2026-11-16"><span class="cd-h"><span class="cd-d">16</span><span class="cd-date">11-16 周一</span></span></li><li class="cd" data-date="2026-11-17"><span class="cd-h"><span class="cd-d">17</span><span class="cd-date">11-17 周二</span></span></li><li class="cd has" data-date="2026-11-18"><a class="cd-jump" href="#t-2026-11-18" aria-label="11 月 18 日，1 条：未发布 1，跳到当天列表"></a><span class="cd-h"><span class="cd-d">18</span><span class="cd-dots" aria-hidden="true"><i class="cd-dot cd-dot--draft"></i></span><span class="cd-date">11-18 周三</span></span><ol class="evs"><li class="ev ev--dy ev--draft" data-rid="demo-07"><span class="ev-main" title="声谷 · 数码"><span class="pb pb--dy">抖音</span><b class="ev-name">声谷</b><i class="ev-cat">数码</i></span><span class="ev-sub"><span class="ev-acct">小满</span></span><span class="ev-m"><span class="ev-ord ev-ord--pf">平台单</span><b class="num">¥17,650</b></span></li></ol></li><li class="cd" data-date="2026-11-19"><span class="cd-h"><span class="cd-d">19</span><span class="cd-date">11-19 周四</span></span></li><li class="cd has" data-date="2026-11-20"><a class="cd-jump" href="#t-2026-11-20" aria-label="11 月 20 日，1 条：已发布 1，跳到当天列表"></a><span class="cd-h"><span class="cd-d">20</span><span class="cd-dots" aria-hidden="true"><i class="cd-dot cd-dot--pub"></i></span><span class="cd-date">11-20 周五</span></span><ol class="evs"><li class="ev ev--xhs ev--pub" data-rid="demo-08"><span class="ev-main" title="禾芽 · 母婴"><span class="pb pb--xhs">小红书</span><b class="ev-name">禾芽</b><i class="ev-cat">母婴</i></span><span class="ev-sub"><span class="ev-acct">小满</span><span class="st st--unpaid">未结款</span></span><span class="ev-m"><span class="ev-ord ev-ord--pf">平台单</span><b class="num">¥8,600</b></span></li></ol></li><li class="cd is-we" data-date="2026-11-21"><span class="cd-h"><span class="cd-d">21</span><span class="cd-date">11-21 周六</span></span></li><li class="cd is-we" data-date="2026-11-22"><span class="cd-h"><span class="cd-d">22</span><span class="cd-date">11-22 周日</span></span></li><li class="cd" data-date="2026-11-23"><span class="cd-h"><span class="cd-d">23</span><span class="cd-date">11-23 周一</span></span></li><li class="cd has" data-date="2026-11-24"><a class="cd-jump" href="#t-2026-11-24" aria-label="11 月 24 日，1 条：未发布 1，跳到当天列表"></a><span class="cd-h"><span class="cd-d">24</span><span class="cd-dots" aria-hidden="true"><i class="cd-dot cd-dot--draft"></i></span><span class="cd-date">11-24 周二</span></span><ol class="evs"><li class="ev ev--dy ev--draft" data-rid="demo-09"><span class="ev-main" title="ONDA · 线下店"><span class="pb pb--dy">抖音</span><b class="ev-name">ONDA</b><i class="ev-cat">线下店</i></span><span class="ev-sub"><span class="ev-acct">小满</span></span><span class="ev-m"><span class="ev-ord ev-ord--ps">私单</span><b class="num">¥5,200</b></span></li></ol></li><li class="cd" data-date="2026-11-25"><span class="cd-h"><span class="cd-d">25</span><span class="cd-date">11-25 周三</span></span></li><li class="cd has" data-date="2026-11-26"><a class="cd-jump" href="#t-2026-11-26" aria-label="11 月 26 日，1 条：未发布 1，跳到当天列表"></a><span class="cd-h"><span class="cd-d">26</span><span class="cd-dots" aria-hidden="true"><i class="cd-dot cd-dot--draft"></i></span><span class="cd-date">11-26 周四</span></span><ol class="evs"><li class="ev ev--xhs ev--draft" data-rid="demo-10"><span class="ev-main" title="KIRA · 彩妆"><span class="pb pb--xhs">小红书</span><b class="ev-name">KIRA</b><i class="ev-cat">彩妆</i></span><span class="ev-sub"><span class="ev-acct">小满</span></span><span class="ev-m"><span class="ev-ord ev-ord--pf">平台单</span><b class="num">¥11,480</b></span></li></ol></li><li class="cd is-today" data-date="2026-11-27"><span class="cd-h"><span class="cd-d">27</span><span class="cd-date">11-27 周五</span></span></li><li class="cd is-we" data-date="2026-11-28"><span class="cd-h"><span class="cd-d">28</span><span class="cd-date">11-28 周六</span></span></li><li class="cd is-we" data-date="2026-11-29"><span class="cd-h"><span class="cd-d">29</span><span class="cd-date">11-29 周日</span></span></li><li class="cd" data-date="2026-11-30"><span class="cd-h"><span class="cd-d">30</span><span class="cd-date">11-30 周一</span></span></li><li class="cd is-out"><span class="cd-h"><span class="cd-d">1</span></span></li><li class="cd is-out"><span class="cd-h"><span class="cd-d">2</span></span></li><li class="cd is-out"><span class="cd-h"><span class="cd-d">3</span></span></li><li class="cd is-out"><span class="cd-h"><span class="cd-d">4</span></span></li><li class="cd is-out"><span class="cd-h"><span class="cd-d">5</span></span></li><li class="cd is-out"><span class="cd-h"><span class="cd-d">6</span></span></li></ol><div class="cal-tl" role="region" aria-label="2026 年 11 月 按天列表"><p class="cal-tl-cap">按天列表 · 点上面的日期可跳到这里</p><div class="tld" id="t-2026-11-03"><div class="tld-h"><b>11-03</b><span>周二</span><i>1 条</i></div><ol class="tld-cards"><li class="tlev" data-plat="dy" data-pub="pub" data-rid="demo-01"><span class="ev-main" title="栖木 · 护肤"><span class="pb pb--dy">抖音</span><b class="ev-name">栖木</b><i class="ev-cat">护肤</i></span><span class="ev-sub"><span class="ev-acct">小满</span><span class="st st--unpaid">未结款</span></span><span class="ev-m"><span class="ev-ord ev-ord--pf">平台单</span><b class="num">¥12,800</b></span></li></ol></div><div class="tld" id="t-2026-11-05"><div class="tld-h"><b>11-05</b><span>周四</span><i>1 条</i></div><ol class="tld-cards"><li class="tlev" data-plat="xhs" data-pub="pub" data-rid="demo-02"><span class="ev-main" title="雾屿 · 香水"><span class="pb pb--xhs">小红书</span><b class="ev-name">雾屿</b><i class="ev-cat">香水</i></span><span class="ev-sub"><span class="ev-acct">小满</span><span class="st st--paid">已结款</span></span><span class="ev-m"><span class="ev-ord ev-ord--ps">私单</span><b class="num">¥6,600</b></span></li></ol></div><div class="tld" id="t-2026-11-07"><div class="tld-h"><b>11-07</b><span>周六</span><i>1 条</i></div><ol class="tld-cards"><li class="tlev" data-plat="dy" data-pub="pub" data-rid="demo-03"><span class="ev-main" title="半坡 · 食品"><span class="pb pb--dy">抖音</span><b class="ev-name">半坡</b><i class="ev-cat">食品</i></span><span class="ev-sub"><span class="ev-acct">小满</span><span class="st st--paid">已结款</span></span><span class="ev-m"><span class="ev-ord ev-ord--pf">平台单</span><b class="num">¥4,850</b></span></li></ol></div><div class="tld" id="t-2026-11-10"><div class="tld-h"><b>11-10</b><span>周二</span><i>1 条</i></div><ol class="tld-cards"><li class="tlev" data-plat="dy" data-pub="pub" data-rid="demo-04"><span class="ev-main" title="野柿 · 服饰"><span class="pb pb--dy">抖音</span><b class="ev-name">野柿</b><i class="ev-cat">服饰</i></span><span class="ev-sub"><span class="ev-acct">小满</span><span class="st st--paid">已结款</span></span><span class="ev-m"><span class="ev-ord ev-ord--pf">平台单</span><b class="num">¥15,200</b></span></li></ol></div><div class="tld" id="t-2026-11-12"><div class="tld-h"><b>11-12</b><span>周四</span><i>1 条</i></div><ol class="tld-cards"><li class="tlev" data-plat="xhs" data-pub="pub" data-rid="demo-05"><span class="ev-main" title="拾光 · 家居"><span class="pb pb--xhs">小红书</span><b class="ev-name">拾光</b><i class="ev-cat">家居</i></span><span class="ev-sub"><span class="ev-acct">小满</span><span class="st st--paid">已结款</span></span><span class="ev-m"><span class="ev-ord ev-ord--ps">私单</span><b class="num">¥3,650</b></span></li></ol></div><div class="tld" id="t-2026-11-15"><div class="tld-h"><b>11-15</b><span>周日</span><i>1 条</i></div><ol class="tld-cards"><li class="tlev" data-plat="dy" data-pub="pub" data-rid="demo-06"><span class="ev-main" title="MORII 森屿 · 洗护"><span class="pb pb--dy">抖音</span><b class="ev-name">MORII 森屿</b><i class="ev-cat">洗护</i></span><span class="ev-sub"><span class="ev-acct">小满</span><span class="st st--unpaid">未结款</span></span><span class="ev-m"><span class="ev-ord ev-ord--pf">平台单</span><b class="num">¥9,400</b></span></li></ol></div><div class="tld" id="t-2026-11-18"><div class="tld-h"><b>11-18</b><span>周三</span><i>1 条</i></div><ol class="tld-cards"><li class="tlev" data-plat="dy" data-pub="draft" data-rid="demo-07"><span class="ev-main" title="声谷 · 数码"><span class="pb pb--dy">抖音</span><b class="ev-name">声谷</b><i class="ev-cat">数码</i></span><span class="ev-sub"><span class="ev-acct">小满</span></span><span class="ev-m"><span class="ev-ord ev-ord--pf">平台单</span><b class="num">¥17,650</b></span></li></ol></div><div class="tld" id="t-2026-11-20"><div class="tld-h"><b>11-20</b><span>周五</span><i>1 条</i></div><ol class="tld-cards"><li class="tlev" data-plat="xhs" data-pub="pub" data-rid="demo-08"><span class="ev-main" title="禾芽 · 母婴"><span class="pb pb--xhs">小红书</span><b class="ev-name">禾芽</b><i class="ev-cat">母婴</i></span><span class="ev-sub"><span class="ev-acct">小满</span><span class="st st--unpaid">未结款</span></span><span class="ev-m"><span class="ev-ord ev-ord--pf">平台单</span><b class="num">¥8,600</b></span></li></ol></div><div class="tld" id="t-2026-11-24"><div class="tld-h"><b>11-24</b><span>周二</span><i>1 条</i></div><ol class="tld-cards"><li class="tlev" data-plat="dy" data-pub="draft" data-rid="demo-09"><span class="ev-main" title="ONDA · 线下店"><span class="pb pb--dy">抖音</span><b class="ev-name">ONDA</b><i class="ev-cat">线下店</i></span><span class="ev-sub"><span class="ev-acct">小满</span></span><span class="ev-m"><span class="ev-ord ev-ord--ps">私单</span><b class="num">¥5,200</b></span></li></ol></div><div class="tld" id="t-2026-11-26"><div class="tld-h"><b>11-26</b><span>周四</span><i>1 条</i></div><ol class="tld-cards"><li class="tlev" data-plat="xhs" data-pub="draft" data-rid="demo-10"><span class="ev-main" title="KIRA · 彩妆"><span class="pb pb--xhs">小红书</span><b class="ev-name">KIRA</b><i class="ev-cat">彩妆</i></span><span class="ev-sub"><span class="ev-acct">小满</span></span><span class="ev-m"><span class="ev-ord ev-ord--pf">平台单</span><b class="num">¥11,480</b></span></li></ol></div></div></section><section class="cal-p" id="cp-2026-12" aria-label="2026 年 12 月"><h3 class="cal-ph">2026 年 12 月</h3><ol class="cal-wk" aria-hidden="true"><li class="">周一</li><li class="">周二</li><li class="">周三</li><li class="">周四</li><li class="">周五</li><li class="is-we">周六</li><li class="is-we">周日</li></ol><ol class="cal-grid" aria-label="2026 年 12 月"><li class="cd is-out"><span class="cd-h"><span class="cd-d">30</span></span></li><li class="cd" data-date="2026-12-01"><span class="cd-h"><span class="cd-d">1</span><span class="cd-date">12-01 周二</span></span></li><li class="cd" data-date="2026-12-02"><span class="cd-h"><span class="cd-d">2</span><span class="cd-date">12-02 周三</span></span></li><li class="cd" data-date="2026-12-03"><span class="cd-h"><span class="cd-d">3</span><span class="cd-date">12-03 周四</span></span></li><li class="cd" data-date="2026-12-04"><span class="cd-h"><span class="cd-d">4</span><span class="cd-date">12-04 周五</span></span></li><li class="cd is-we" data-date="2026-12-05"><span class="cd-h"><span class="cd-d">5</span><span class="cd-date">12-05 周六</span></span></li><li class="cd is-we" data-date="2026-12-06"><span class="cd-h"><span class="cd-d">6</span><span class="cd-date">12-06 周日</span></span></li><li class="cd" data-date="2026-12-07"><span class="cd-h"><span class="cd-d">7</span><span class="cd-date">12-07 周一</span></span></li><li class="cd" data-date="2026-12-08"><span class="cd-h"><span class="cd-d">8</span><span class="cd-date">12-08 周二</span></span></li><li class="cd" data-date="2026-12-09"><span class="cd-h"><span class="cd-d">9</span><span class="cd-date">12-09 周三</span></span></li><li class="cd" data-date="2026-12-10"><span class="cd-h"><span class="cd-d">10</span><span class="cd-date">12-10 周四</span></span></li><li class="cd" data-date="2026-12-11"><span class="cd-h"><span class="cd-d">11</span><span class="cd-date">12-11 周五</span></span></li><li class="cd is-we" data-date="2026-12-12"><span class="cd-h"><span class="cd-d">12</span><span class="cd-date">12-12 周六</span></span></li><li class="cd is-we" data-date="2026-12-13"><span class="cd-h"><span class="cd-d">13</span><span class="cd-date">12-13 周日</span></span></li><li class="cd" data-date="2026-12-14"><span class="cd-h"><span class="cd-d">14</span><span class="cd-date">12-14 周一</span></span></li><li class="cd" data-date="2026-12-15"><span class="cd-h"><span class="cd-d">15</span><span class="cd-date">12-15 周二</span></span></li><li class="cd" data-date="2026-12-16"><span class="cd-h"><span class="cd-d">16</span><span class="cd-date">12-16 周三</span></span></li><li class="cd" data-date="2026-12-17"><span class="cd-h"><span class="cd-d">17</span><span class="cd-date">12-17 周四</span></span></li><li class="cd" data-date="2026-12-18"><span class="cd-h"><span class="cd-d">18</span><span class="cd-date">12-18 周五</span></span></li><li class="cd is-we" data-date="2026-12-19"><span class="cd-h"><span class="cd-d">19</span><span class="cd-date">12-19 周六</span></span></li><li class="cd is-we" data-date="2026-12-20"><span class="cd-h"><span class="cd-d">20</span><span class="cd-date">12-20 周日</span></span></li><li class="cd" data-date="2026-12-21"><span class="cd-h"><span class="cd-d">21</span><span class="cd-date">12-21 周一</span></span></li><li class="cd" data-date="2026-12-22"><span class="cd-h"><span class="cd-d">22</span><span class="cd-date">12-22 周二</span></span></li><li class="cd" data-date="2026-12-23"><span class="cd-h"><span class="cd-d">23</span><span class="cd-date">12-23 周三</span></span></li><li class="cd" data-date="2026-12-24"><span class="cd-h"><span class="cd-d">24</span><span class="cd-date">12-24 周四</span></span></li><li class="cd" data-date="2026-12-25"><span class="cd-h"><span class="cd-d">25</span><span class="cd-date">12-25 周五</span></span></li><li class="cd is-we" data-date="2026-12-26"><span class="cd-h"><span class="cd-d">26</span><span class="cd-date">12-26 周六</span></span></li><li class="cd is-we" data-date="2026-12-27"><span class="cd-h"><span class="cd-d">27</span><span class="cd-date">12-27 周日</span></span></li><li class="cd" data-date="2026-12-28"><span class="cd-h"><span class="cd-d">28</span><span class="cd-date">12-28 周一</span></span></li><li class="cd" data-date="2026-12-29"><span class="cd-h"><span class="cd-d">29</span><span class="cd-date">12-29 周二</span></span></li><li class="cd" data-date="2026-12-30"><span class="cd-h"><span class="cd-d">30</span><span class="cd-date">12-30 周三</span></span></li><li class="cd" data-date="2026-12-31"><span class="cd-h"><span class="cd-d">31</span><span class="cd-date">12-31 周四</span></span></li><li class="cd is-out"><span class="cd-h"><span class="cd-d">1</span></span></li><li class="cd is-out"><span class="cd-h"><span class="cd-d">2</span></span></li><li class="cd is-out"><span class="cd-h"><span class="cd-d">3</span></span></li></ol><p class="cal-none">本月无排期</p></section><section class="cal-p" id="cp-2027-01" aria-label="2027 年 1 月"><h3 class="cal-ph">2027 年 1 月</h3><ol class="cal-wk" aria-hidden="true"><li class="">周一</li><li class="">周二</li><li class="">周三</li><li class="">周四</li><li class="">周五</li><li class="is-we">周六</li><li class="is-we">周日</li></ol><ol class="cal-grid" aria-label="2027 年 1 月"><li class="cd is-out"><span class="cd-h"><span class="cd-d">28</span></span></li><li class="cd is-out"><span class="cd-h"><span class="cd-d">29</span></span></li><li class="cd is-out"><span class="cd-h"><span class="cd-d">30</span></span></li><li class="cd is-out"><span class="cd-h"><span class="cd-d">31</span></span></li><li class="cd" data-date="2027-01-01"><span class="cd-h"><span class="cd-d">1</span><span class="cd-date">01-01 周五</span></span></li><li class="cd is-we" data-date="2027-01-02"><span class="cd-h"><span class="cd-d">2</span><span class="cd-date">01-02 周六</span></span></li><li class="cd is-we" data-date="2027-01-03"><span class="cd-h"><span class="cd-d">3</span><span class="cd-date">01-03 周日</span></span></li><li class="cd" data-date="2027-01-04"><span class="cd-h"><span class="cd-d">4</span><span class="cd-date">01-04 周一</span></span></li><li class="cd" data-date="2027-01-05"><span class="cd-h"><span class="cd-d">5</span><span class="cd-date">01-05 周二</span></span></li><li class="cd" data-date="2027-01-06"><span class="cd-h"><span class="cd-d">6</span><span class="cd-date">01-06 周三</span></span></li><li class="cd" data-date="2027-01-07"><span class="cd-h"><span class="cd-d">7</span><span class="cd-date">01-07 周四</span></span></li><li class="cd" data-date="2027-01-08"><span class="cd-h"><span class="cd-d">8</span><span class="cd-date">01-08 周五</span></span></li><li class="cd is-we" data-date="2027-01-09"><span class="cd-h"><span class="cd-d">9</span><span class="cd-date">01-09 周六</span></span></li><li class="cd is-we" data-date="2027-01-10"><span class="cd-h"><span class="cd-d">10</span><span class="cd-date">01-10 周日</span></span></li><li class="cd" data-date="2027-01-11"><span class="cd-h"><span class="cd-d">11</span><span class="cd-date">01-11 周一</span></span></li><li class="cd" data-date="2027-01-12"><span class="cd-h"><span class="cd-d">12</span><span class="cd-date">01-12 周二</span></span></li><li class="cd" data-date="2027-01-13"><span class="cd-h"><span class="cd-d">13</span><span class="cd-date">01-13 周三</span></span></li><li class="cd" data-date="2027-01-14"><span class="cd-h"><span class="cd-d">14</span><span class="cd-date">01-14 周四</span></span></li><li class="cd" data-date="2027-01-15"><span class="cd-h"><span class="cd-d">15</span><span class="cd-date">01-15 周五</span></span></li><li class="cd is-we" data-date="2027-01-16"><span class="cd-h"><span class="cd-d">16</span><span class="cd-date">01-16 周六</span></span></li><li class="cd is-we" data-date="2027-01-17"><span class="cd-h"><span class="cd-d">17</span><span class="cd-date">01-17 周日</span></span></li><li class="cd" data-date="2027-01-18"><span class="cd-h"><span class="cd-d">18</span><span class="cd-date">01-18 周一</span></span></li><li class="cd" data-date="2027-01-19"><span class="cd-h"><span class="cd-d">19</span><span class="cd-date">01-19 周二</span></span></li><li class="cd" data-date="2027-01-20"><span class="cd-h"><span class="cd-d">20</span><span class="cd-date">01-20 周三</span></span></li><li class="cd" data-date="2027-01-21"><span class="cd-h"><span class="cd-d">21</span><span class="cd-date">01-21 周四</span></span></li><li class="cd" data-date="2027-01-22"><span class="cd-h"><span class="cd-d">22</span><span class="cd-date">01-22 周五</span></span></li><li class="cd is-we" data-date="2027-01-23"><span class="cd-h"><span class="cd-d">23</span><span class="cd-date">01-23 周六</span></span></li><li class="cd is-we" data-date="2027-01-24"><span class="cd-h"><span class="cd-d">24</span><span class="cd-date">01-24 周日</span></span></li><li class="cd" data-date="2027-01-25"><span class="cd-h"><span class="cd-d">25</span><span class="cd-date">01-25 周一</span></span></li><li class="cd" data-date="2027-01-26"><span class="cd-h"><span class="cd-d">26</span><span class="cd-date">01-26 周二</span></span></li><li class="cd" data-date="2027-01-27"><span class="cd-h"><span class="cd-d">27</span><span class="cd-date">01-27 周三</span></span></li><li class="cd" data-date="2027-01-28"><span class="cd-h"><span class="cd-d">28</span><span class="cd-date">01-28 周四</span></span></li><li class="cd" data-date="2027-01-29"><span class="cd-h"><span class="cd-d">29</span><span class="cd-date">01-29 周五</span></span></li><li class="cd is-we" data-date="2027-01-30"><span class="cd-h"><span class="cd-d">30</span><span class="cd-date">01-30 周六</span></span></li><li class="cd is-we" data-date="2027-01-31"><span class="cd-h"><span class="cd-d">31</span><span class="cd-date">01-31 周日</span></span></li></ol><p class="cal-none">本月无排期</p></section><div class="cal-lg" aria-label="图例"><div class="cal-lg-r"><b>左侧色条</b><span class="cal-lg-i"><i class="cal-lg-bar cal-lg-bar--pub"></i>已发布</span><span class="cal-lg-i"><i class="cal-lg-bar cal-lg-bar--draft"></i>未发布</span></div><div class="cal-lg-r"><b>卡片底色</b><span class="cal-lg-i"><i class="cal-lg-bg cal-lg-bg--dy"></i>抖音</span><span class="cal-lg-i"><i class="cal-lg-bg cal-lg-bg--xhs"></i>小红书</span></div></div></div><section class="cal-unpaid" id="cal-unpaid" aria-labelledby="hUnpaid"><div class="cal-unpaid-h"><h3 id="hUnpaid">未结算商单</h3><span>已发布 · 有金额 · 未勾选支出打款 · 3 笔</span></div><p class="cal-unpaid-note">所有已发布、有金额、还没勾选支出打款的商单都列在这里，不分月份。</p>
+        <p class="dm-sum">3 笔 · 合计 <b class="num">¥30,800</b></p><div class="un-head" aria-hidden="true"><span>日期</span><span>广告 · 品类</span><span>达人</span><span>金额</span><span>结款</span></div><ol class="uns"><li class="un"><span class="un-date num">2026-11-03<i>周二</i></span><span class="un-ad"><span class="ev-bc"><b>栖木</b><i>护肤</i></span></span><span class="un-who"><span class="pb pb--dy">抖音</span>小满</span><span class="un-amt num">¥12,800</span><span class="st st--unpaid">未结算</span></li><li class="un"><span class="un-date num">2026-11-15<i>周日</i></span><span class="un-ad"><span class="ev-bc"><b>MORII 森屿</b><i>洗护</i></span></span><span class="un-who"><span class="pb pb--dy">抖音</span>小满</span><span class="un-amt num">¥9,400</span><span class="st st--unpaid">未结算</span></li><li class="un"><span class="un-date num">2026-11-20<i>周五</i></span><span class="un-ad"><span class="ev-bc"><b>禾芽</b><i>母婴</i></span></span><span class="un-who"><span class="pb pb--xhs">小红书</span>小满</span><span class="un-amt num">¥8,600</span><span class="st st--unpaid">未结算</span></li></ol></section>
+    <p class="sched-tip">金额为达人到手，不含报价与成本。左侧色条看发布状态：绿色是已发布，红色是还没发布；卡底色看平台：浅蓝紫是抖音，浅红是小红书，图例在日历下方。结款只标「已结款 / 未结款」，两种都没标的就是待确认；金额没录入的显示「—」。已取消的商单不在这里显示。所有已发布、有金额、还没勾选支出打款的商单都列在日历下方，不分月份。打开页面自动取最新，后台约每分钟同步一次。</p>
+  </section>
+
+  <section class="card" id="sec-hot" aria-labelledby="hKw">
+    <div class="sec-h">
+      <span class="sec-i">02</span>
+      <h2 id="hKw">热点关键词</h2>
+      <span class="sec-n">按命中条数排序</span>
+    </div>
+    <p class="kw-note">本期热点 11-01 至 11-30</p>
+    <div class="kw-list"><div class="kw"><div class="kw-h"><h3>手势舞</h3><span class="kw-m num">命中 <b>3</b> 条<span class="sep">·</span><span class="plat plat--dy">抖音</span> 2<span class="sep">·</span><span class="plat plat--xhs">小红书</span> 1</span></div><div class="kw-plat" aria-hidden="true"><i class="dy" style="width:66.7%"></i><i class="xhs" style="width:33.3%"></i></div><ol class="hots"><li class="hot"><span class="hot-th"><span class="hot-ini" aria-hidden="true">跟</span><span class="hot-plat plat plat--dy">抖音</span></span><div class="hot-bd"><span class="hot-a">跟练版｜这个卡点我练了三天 #手势舞</span><div class="hot-s"><span class="hot-r is-1 num">1</span><span class="plat plat--dy">抖音</span><span class="who">@阿七不熬夜</span><span class="sep">·</span><span class="num">11-18 20:14</span><span class="sep">·</span><span class="hot-m num">赞 <b>12.4万</b> <span class="sep">·</span> 评 <b>3,862</b> <span class="sep">·</span> 藏 <b>8,921</b> <span class="sep">·</span> 转 <b>1.2万</b></span><span class="sep">·</span><span class="dm-heat num">指数 98.6</span></div></div><span class="hot-heat num">14.9万<small>热度</small><span class="heatbar" aria-hidden="true"><i style="width:100.0%"></i></span></span></li><li class="hot"><span class="hot-th"><span class="hot-ini" aria-hidden="true">办</span><span class="hot-plat plat plat--dy">抖音</span></span><div class="hot-bd"><span class="hot-a">办公室摸鱼版，老板路过我假装在打字😂 #手势舞</span><div class="hot-s"><span class="hot-r num">2</span><span class="plat plat--dy">抖音</span><span class="who">@小桃气</span><span class="sep">·</span><span class="num">11-21 12:03</span><span class="sep">·</span><span class="hot-m num">赞 <b>5.8万</b> <span class="sep">·</span> 评 <b>1,904</b> <span class="sep">·</span> 藏 <b>2,310</b> <span class="sep">·</span> 转 <b>6,733</b></span><span class="sep">·</span><span class="dm-heat num">指数 76.4</span></div></div><span class="hot-heat num">6.9万<small>热度</small><span class="heatbar" aria-hidden="true"><i style="width:46.3%"></i></span></span></li><li class="hot"><span class="hot-th"><span class="hot-ini" aria-hidden="true">我</span><span class="hot-plat plat plat--xhs">小红书</span></span><div class="hot-bd"><span class="hot-a">我妈问我为什么对着镜子挥手 #手势舞挑战</span><div class="hot-s"><span class="hot-r num">3</span><span class="plat plat--xhs">小红书</span><span class="who">@一颗卤蛋</span><span class="sep">·</span><span class="num">11-24 19:40</span><span class="sep">·</span><span class="hot-m num">赞 <b>1.9万</b> <span class="sep">·</span> 评 <b>872</b> <span class="sep">·</span> 藏 <b>1,105</b> <span class="sep">·</span> 转 <b>2,046</b></span><span class="sep">·</span><span class="dm-heat num">指数 58.2</span></div></div><span class="hot-heat num">2.3万<small>热度</small><span class="heatbar" aria-hidden="true"><i style="width:15.5%"></i></span></span></li></ol></div><div class="kw"><div class="kw-h"><h3>旅游vlog</h3><span class="kw-m num">命中 <b>3</b> 条<span class="sep">·</span><span class="plat plat--dy">抖音</span> 2<span class="sep">·</span><span class="plat plat--xhs">小红书</span> 1</span></div><div class="kw-plat" aria-hidden="true"><i class="dy" style="width:66.7%"></i><i class="xhs" style="width:33.3%"></i></div><ol class="hots"><li class="hot"><span class="hot-th"><span class="hot-ini" aria-hidden="true">在</span><span class="hot-plat plat plat--dy">抖音</span></span><div class="hot-bd"><span class="hot-a">在大理住了一周，花了 2,380 块，值不值</span><div class="hot-s"><span class="hot-r is-1 num">1</span><span class="plat plat--dy">抖音</span><span class="who">@一只野柿子</span><span class="sep">·</span><span class="num">11-16 09:22</span><span class="sep">·</span><span class="hot-m num">赞 <b>8.7万</b> <span class="sep">·</span> 评 <b>4,215</b> <span class="sep">·</span> 藏 <b>2.8万</b> <span class="sep">·</span> 转 <b>9,106</b></span><span class="sep">·</span><span class="dm-heat num">指数 94.1</span></div></div><span class="hot-heat num">12.8万<small>热度</small><span class="heatbar" aria-hidden="true"><i style="width:100.0%"></i></span></span></li><li class="hot"><span class="hot-th"><span class="hot-ini" aria-hidden="true">一</span><span class="hot-plat plat plat--xhs">小红书</span></span><div class="hot-bd"><span class="hot-a">一个人去泉州，三天吃了 17 顿</span><div class="hot-s"><span class="hot-r num">2</span><span class="plat plat--xhs">小红书</span><span class="who">@陈碗碗</span><span class="sep">·</span><span class="num">11-19 21:10</span><span class="sep">·</span><span class="hot-m num">赞 <b>3.2万</b> <span class="sep">·</span> 评 <b>1,633</b> <span class="sep">·</span> 藏 <b>1.9万</b> <span class="sep">·</span> 转 <b>4,802</b></span><span class="sep">·</span><span class="dm-heat num">指数 81.7</span></div></div><span class="hot-heat num">5.7万<small>热度</small><span class="heatbar" aria-hidden="true"><i style="width:44.8%"></i></span></span></li><li class="hot"><span class="hot-th"><span class="hot-ini" aria-hidden="true">带</span><span class="hot-plat plat plat--dy">抖音</span></span><div class="hot-bd"><span class="hot-a">带爸妈去三亚，他们比我还会玩</span><div class="hot-s"><span class="hot-r num">3</span><span class="plat plat--dy">抖音</span><span class="who">@老周在路上</span><span class="sep">·</span><span class="num">11-23 18:05</span><span class="sep">·</span><span class="hot-m num">赞 <b>1.1万</b> <span class="sep">·</span> 评 <b>604</b> <span class="sep">·</span> 藏 <b>3,922</b> <span class="sep">·</span> 转 <b>1,507</b></span><span class="sep">·</span><span class="dm-heat num">指数 55.9</span></div></div><span class="hot-heat num">1.7万<small>热度</small><span class="heatbar" aria-hidden="true"><i style="width:13.3%"></i></span></span></li></ol></div><div class="kw"><div class="kw-h"><h3>vlog</h3><span class="kw-m num">命中 <b>3</b> 条<span class="sep">·</span><span class="plat plat--dy">抖音</span> 2<span class="sep">·</span><span class="plat plat--xhs">小红书</span> 1</span></div><div class="kw-plat" aria-hidden="true"><i class="dy" style="width:66.7%"></i><i class="xhs" style="width:33.3%"></i></div><ol class="hots"><li class="hot"><span class="hot-th"><span class="hot-ini" aria-hidden="true">普</span><span class="hot-plat plat plat--dy">抖音</span></span><div class="hot-bd"><span class="hot-a">普通女孩的周六：买菜、做饭、洗头</span><div class="hot-s"><span class="hot-r is-1 num">1</span><span class="plat plat--dy">抖音</span><span class="who">@芋圆不加冰</span><span class="sep">·</span><span class="num">11-15 10:31</span><span class="sep">·</span><span class="hot-m num">赞 <b>6.4万</b> <span class="sep">·</span> 评 <b>2,107</b> <span class="sep">·</span> 藏 <b>1.2万</b> <span class="sep">·</span> 转 <b>5,318</b></span><span class="sep">·</span><span class="dm-heat num">指数 88.3</span></div></div><span class="hot-heat num">8.3万<small>热度</small><span class="heatbar" aria-hidden="true"><i style="width:100.0%"></i></span></span></li><li class="hot"><span class="hot-th"><span class="hot-ini" aria-hidden="true">凌</span><span class="hot-plat plat plat--xhs">小红书</span></span><div class="hot-bd"><span class="hot-a">凌晨四点的早餐店，我拍了 6 小时</span><div class="hot-s"><span class="hot-r num">2</span><span class="plat plat--xhs">小红书</span><span class="who">@半颗方糖</span><span class="sep">·</span><span class="num">11-20 07:12</span><span class="sep">·</span><span class="hot-m num">赞 <b>4.1万</b> <span class="sep">·</span> 评 <b>1,842</b> <span class="sep">·</span> 藏 <b>9,604</b> <span class="sep">·</span> 转 <b>3,277</b></span><span class="sep">·</span><span class="dm-heat num">指数 79.5</span></div></div><span class="hot-heat num">5.6万<small>热度</small><span class="heatbar" aria-hidden="true"><i style="width:66.8%"></i></span></span></li><li class="hot"><span class="hot-th"><span class="hot-ini" aria-hidden="true">搬</span><span class="hot-plat plat plat--dy">抖音</span></span><div class="hot-bd"><span class="hot-a">搬家第 7 天，终于有地方坐下来了</span><div class="hot-s"><span class="hot-r num">3</span><span class="plat plat--dy">抖音</span><span class="who">@阿栗</span><span class="sep">·</span><span class="num">11-25 22:48</span><span class="sep">·</span><span class="hot-m num">赞 <b>8,930</b> <span class="sep">·</span> 评 <b>436</b> <span class="sep">·</span> 藏 <b>2,215</b> <span class="sep">·</span> 转 <b>806</b></span><span class="sep">·</span><span class="dm-heat num">指数 51.4</span></div></div><span class="hot-heat num">1.2万<small>热度</small><span class="heatbar" aria-hidden="true"><i style="width:14.8%"></i></span></span></li></ol></div><div class="kw"><div class="kw-h"><h3>妆教</h3><span class="kw-m num">命中 <b>3</b> 条<span class="sep">·</span><span class="plat plat--dy">抖音</span> 1<span class="sep">·</span><span class="plat plat--xhs">小红书</span> 2</span></div><div class="kw-plat" aria-hidden="true"><i class="dy" style="width:33.3%"></i><i class="xhs" style="width:66.7%"></i></div><ol class="hots"><li class="hot"><span class="hot-th"><span class="hot-ini" aria-hidden="true">单</span><span class="hot-plat plat plat--xhs">小红书</span></span><div class="hot-bd"><span class="hot-a">单眼皮早八妆｜5 分钟，手残也能画</span><div class="hot-s"><span class="hot-r is-1 num">1</span><span class="plat plat--xhs">小红书</span><span class="who">@圆脸七七</span><span class="sep">·</span><span class="num">11-17 08:05</span><span class="sep">·</span><span class="hot-m num">赞 <b>9.6万</b> <span class="sep">·</span> 评 <b>3,308</b> <span class="sep">·</span> 藏 <b>4.7万</b> <span class="sep">·</span> 转 <b>8,215</b></span><span class="sep">·</span><span class="dm-heat num">指数 96.8</span></div></div><span class="hot-heat num">15.5万<small>热度</small><span class="heatbar" aria-hidden="true"><i style="width:100.0%"></i></span></span></li><li class="hot"><span class="hot-th"><span class="hot-ini" aria-hidden="true">遮</span><span class="hot-plat plat plat--dy">抖音</span></span><div class="hot-bd"><span class="hot-a">遮瑕别乱涂，先看你是哪种黑眼圈</span><div class="hot-s"><span class="hot-r num">2</span><span class="plat plat--dy">抖音</span><span class="who">@化妆师阿May</span><span class="sep">·</span><span class="num">11-21 20:26</span><span class="sep">·</span><span class="hot-m num">赞 <b>5.3万</b> <span class="sep">·</span> 评 <b>2,764</b> <span class="sep">·</span> 藏 <b>3.1万</b> <span class="sep">·</span> 转 <b>6,109</b></span><span class="sep">·</span><span class="dm-heat num">指数 84.2</span></div></div><span class="hot-heat num">9.3万<small>热度</small><span class="heatbar" aria-hidden="true"><i style="width:60.1%"></i></span></span></li><li class="hot"><span class="hot-th"><span class="hot-ini" aria-hidden="true">我</span><span class="hot-plat plat plat--xhs">小红书</span></span><div class="hot-bd"><span class="hot-a">我妈 1990 年的妆容，放今天还能打</span><div class="hot-s"><span class="hot-r num">3</span><span class="plat plat--xhs">小红书</span><span class="who">@复古小方</span><span class="sep">·</span><span class="num">11-26 12:17</span><span class="sep">·</span><span class="hot-m num">赞 <b>2.2万</b> <span class="sep">·</span> 评 <b>1,105</b> <span class="sep">·</span> 藏 <b>7,832</b> <span class="sep">·</span> 转 <b>2,644</b></span><span class="sep">·</span><span class="dm-heat num">指数 63.7</span></div></div><span class="hot-heat num">3.4万<small>热度</small><span class="heatbar" aria-hidden="true"><i style="width:21.7%"></i></span></span></li></ol></div><div class="kw"><div class="kw-h"><h3>购物分享</h3><span class="kw-m num">命中 <b>3</b> 条<span class="sep">·</span><span class="plat plat--dy">抖音</span> 2<span class="sep">·</span><span class="plat plat--xhs">小红书</span> 1</span></div><div class="kw-plat" aria-hidden="true"><i class="dy" style="width:66.7%"></i><i class="xhs" style="width:33.3%"></i></div><ol class="hots"><li class="hot"><span class="hot-th"><span class="hot-ini" aria-hidden="true">双</span><span class="hot-plat plat plat--dy">抖音</span></span><div class="hot-bd"><span class="hot-a">双十一退掉的 9 件，别再买了</span><div class="hot-s"><span class="hot-r is-1 num">1</span><span class="plat plat--dy">抖音</span><span class="who">@省钱版小鹿</span><span class="sep">·</span><span class="num">11-14 21:37</span><span class="sep">·</span><span class="hot-m num">赞 <b>7.8万</b> <span class="sep">·</span> 评 <b>5,216</b> <span class="sep">·</span> 藏 <b>3.4万</b> <span class="sep">·</span> 转 <b>1.1万</b></span><span class="sep">·</span><span class="dm-heat num">指数 92.5</span></div></div><span class="hot-heat num">12.8万<small>热度</small><span class="heatbar" aria-hidden="true"><i style="width:100.0%"></i></span></span></li><li class="hot"><span class="hot-th"><span class="hot-ini" aria-hidden="true">月</span><span class="hot-plat plat plat--xhs">小红书</span></span><div class="hot-bd"><span class="hot-a">月薪 5 千的化妆台，全是回购</span><div class="hot-s"><span class="hot-r num">2</span><span class="plat plat--xhs">小红书</span><span class="who">@橘子汽水</span><span class="sep">·</span><span class="num">11-22 19:44</span><span class="sep">·</span><span class="hot-m num">赞 <b>3.9万</b> <span class="sep">·</span> 评 <b>1,476</b> <span class="sep">·</span> 藏 <b>2.6万</b> <span class="sep">·</span> 转 <b>4,033</b></span><span class="sep">·</span><span class="dm-heat num">指数 78.9</span></div></div><span class="hot-heat num">7.1万<small>热度</small><span class="heatbar" aria-hidden="true"><i style="width:55.0%"></i></span></span></li><li class="hot"><span class="hot-th"><span class="hot-ini" aria-hidden="true">逛</span><span class="hot-plat plat plat--dy">抖音</span></span><div class="hot-bd"><span class="hot-a">逛了 3 家线下店，只买了这一样</span><div class="hot-s"><span class="hot-r num">3</span><span class="plat plat--dy">抖音</span><span class="who">@周末去哪</span><span class="sep">·</span><span class="num">11-26 16:08</span><span class="sep">·</span><span class="hot-m num">赞 <b>1.4万</b> <span class="sep">·</span> 评 <b>588</b> <span class="sep">·</span> 藏 <b>6,204</b> <span class="sep">·</span> 转 <b>1,318</b></span><span class="sep">·</span><span class="dm-heat num">指数 57.1</span></div></div><span class="hot-heat num">2.2万<small>热度</small><span class="heatbar" aria-hidden="true"><i style="width:17.2%"></i></span></span></li></ol></div></div>
+  </section>
+
+  <section class="ov" id="sec-detail" aria-labelledby="hOv">
+    <h2 id="hOv" class="sr-only">本期概览</h2>
+    <div class="ov-h"><span class="ov-eyebrow"><span class="sec-i">03</span> 本期概览 · 对比上一期</span><span class="ov-period"><b>2026-11-01 ~ 2026-11-30</b><i>vs</i>2026-10-01 ~ 2026-10-31</span></div><div class="ov-main"><div class="ov-hero"><div class="ov-hero-row"><span class="ov-hero-v num">486.2<small>万</small></span><span class="delta up">↑ 18%</span></div><div class="ov-hero-l">本期总播放 · 上期 <b>412.5万</b></div></div><div class="cmp"><div class="cmp-legend"><span class="lg lg--cur">本期</span><span class="lg lg--prev">上期</span></div><div class="cmp-r" title="本期 10 条 · 上期 8 条"><span class="cmp-l">作品数</span><span class="cmp-bars" aria-hidden="true"><span class="cmp-bar cmp-bar--cur"><i style="width:100.0%"></i></span><span class="cmp-bar cmp-bar--prev"><i style="width:80.0%"></i></span></span><span class="cmp-v num">10 条</span><span class="cmp-d"><span class="delta up">+2 条</span></span></div><div class="cmp-r" title="本期 48.6万 · 上期 51.6万"><span class="cmp-l">平均播放</span><span class="cmp-bars" aria-hidden="true"><span class="cmp-bar cmp-bar--cur"><i style="width:94.3%"></i></span><span class="cmp-bar cmp-bar--prev"><i style="width:100.0%"></i></span></span><span class="cmp-v num">48.6万</span><span class="cmp-d"><span class="delta down">↓ 6%</span></span></div><div class="cmp-r" title="本期 112.8万 · 上期 102万"><span class="cmp-l">单条最高</span><span class="cmp-bars" aria-hidden="true"><span class="cmp-bar cmp-bar--cur"><i style="width:100.0%"></i></span><span class="cmp-bar cmp-bar--prev"><i style="width:90.4%"></i></span></span><span class="cmp-v num">112.8万</span><span class="cmp-d"><span class="delta up">↑ 11%</span></span></div><div class="cmp-r" title="本期 2.3万 · 上期 2.2万"><span class="cmp-l">平均互动</span><span class="cmp-bars" aria-hidden="true"><span class="cmp-bar cmp-bar--cur"><i style="width:100.0%"></i></span><span class="cmp-bar cmp-bar--prev"><i style="width:94.8%"></i></span></span><span class="cmp-v num">2.3万</span><span class="cmp-d"><span class="delta up">↑ 6%</span></span></div></div></div>
+  <div class="dm-kpis"><dl class="dm-kpi"><dt>涨粉</dt><dd class="num">9,430</dd></dl><dl class="dm-kpi"><dt>互动率</dt><dd class="num">4.7%</dd></dl><dl class="dm-kpi"><dt>商单</dt><dd class="num">10 单<small>已发 7</small></dd></dl><dl class="dm-kpi"><dt>已结款</dt><dd class="num">¥30,300</dd></dl><dl class="dm-kpi"><dt>待结款</dt><dd class="num">¥30,800</dd></dl></div>
+  </section>
+
+  <section class="card" aria-labelledby="hStages">
+    <div class="sec-h">
+      <span class="sec-i">04</span>
+      <h2 id="hStages">官方指标</h2>
+      <span class="sec-n">抖音 2026 创作者大会口径</span>
+    </div>
+    <div class="dm-metrics"><div class="dm-mh"><span>指标</span><span>本月</span><span>上月</span><span>变化</span></div><div class="dm-mr"><span class="dm-ml">播放</span><b class="num">486.2 万</b><span class="dm-prev num">412.5 万</span><span class="dm-d up num">+17.9%</span></div><div class="dm-mr"><span class="dm-ml">涨粉</span><b class="num">9,430</b><span class="dm-prev num">7,180</span><span class="dm-d up num">+31.3%</span></div><div class="dm-mr"><span class="dm-ml">互动率</span><b class="num">4.7%</b><span class="dm-prev num">4.2%</span><span class="dm-d up num">+0.5 个点</span></div><div class="dm-mr"><span class="dm-ml">完播率</span><b class="num">38.6%</b><span class="dm-prev num">41.2%</span><span class="dm-d down num">-2.6 个点</span></div><div class="dm-mr"><span class="dm-ml">商单</span><b class="num">10 单</b><span class="dm-prev num">8 单</span><span class="dm-d up num">+2 单</span></div></div>
+    
+  </section>
+
+  <section class="card" aria-labelledby="hWorks">
+    <div class="sec-h">
+      <span class="sec-i">05</span>
+      <h2 id="hWorks">逐条作品</h2>
+      <span class="sec-n">本期 10 条 · 按发布时间 · 账号中位 40.7万</span>
+    </div>
+    <div class="works"><article class="work"><div class="work-h"><span class="work-date">11-25</span><span class="schip ">日常</span></div><div class="work-t">购物分享</div><div class="work-stats"><span class="wstat num"><b>16.5万</b><small>播放</small></span><span class="wstat num"><b>8,000</b><small>互动</small></span></div><div class="work-bar" aria-hidden="true"><i style="width:14.6%"></i><em style="left:36.1%"></em></div><div class="work-barcap"><span>本期最高 <b>112.8万</b></span><span>账号中位 <b>40.7万</b> · 低于中位 59%</span></div><p class="dm-note">临时加的，选品没想清楚，讲了三样便宜货，评论说像清库存。这条不该发。</p></article><article class="work"><div class="work-h"><span class="work-date">11-20</span><span class="schip ">商单</span></div><div class="work-t">禾芽 · 母婴</div><div class="work-stats"><span class="wstat num"><b>37.5万</b><small>播放</small></span><span class="wstat num"><b>1.8万</b><small>互动</small></span></div><div class="work-bar" aria-hidden="true"><i style="width:33.2%"></i><em style="left:36.1%"></em></div><div class="work-barcap"><span>本期最高 <b>112.8万</b></span><span>账号中位 <b>40.7万</b> · 低于中位 8%</span></div><p class="dm-note">受众窄，播放没起来，评论里三十多个妈妈在问宝宝能不能用，转化应该不差，等品牌方回数据。</p></article><article class="work"><div class="work-h"><span class="work-date">11-19</span><span class="schip ">日常</span></div><div class="work-t">妆教 · 遮瑕</div><div class="work-stats"><span class="wstat num"><b>26.4万</b><small>播放</small></span><span class="wstat num"><b>1.2万</b><small>互动</small></span></div><div class="work-bar" aria-hidden="true"><i style="width:23.4%"></i><em style="left:36.1%"></em></div><div class="work-barcap"><span>本期最高 <b>112.8万</b></span><span>账号中位 <b>40.7万</b> · 低于中位 35%</span></div><p class="dm-note">遮瑕那期，开头问“你是不是也遮完更黑”，问住一批人，收藏 1.1 万；后半段语速太快，评论有人说听不清。</p></article><article class="work"><div class="work-h"><span class="work-date">11-15</span><span class="schip ">商单</span></div><div class="work-t">MORII 森屿 · 洗护</div><div class="work-stats"><span class="wstat num"><b>43.9万</b><small>播放</small></span><span class="wstat num"><b>2.2万</b><small>互动</small></span></div><div class="work-bar" aria-hidden="true"><i style="width:38.9%"></i><em style="left:36.1%"></em></div><div class="work-barcap"><span>本期最高 <b>112.8万</b></span><span>账号中位 <b>40.7万</b> · 高于中位 8%</span></div><p class="dm-note">浴室实拍，头发滴着水，真实感拉住了人；中段插 20 秒口播讲成分，完播掉下来，下次压成字幕。</p></article><article class="work"><div class="work-h"><span class="work-date">11-12</span><span class="schip ">商单</span></div><div class="work-t">拾光 · 家居</div><div class="work-stats"><span class="wstat num"><b>12.7万</b><small>播放</small></span><span class="wstat num"><b>6,000</b><small>互动</small></span></div><div class="work-bar" aria-hidden="true"><i style="width:11.3%"></i><em style="left:36.1%"></em></div><div class="work-barcap"><span>本期最高 <b>112.8万</b></span><span>账号中位 <b>40.7万</b> · 低于中位 69%</span></div><p class="dm-note">失手。拍得太干净，像商品图，评论只有 40 多条，还全在问价格，没人问怎么用。</p></article><article class="work"><div class="work-h"><span class="work-date">11-10</span><span class="schip ">商单</span></div><div class="work-t">野柿 · 服饰</div><div class="work-stats"><span class="wstat num"><b>112.8万</b><small>播放</small></span><span class="wstat num"><b>5.4万</b><small>互动</small></span></div><div class="work-bar" aria-hidden="true"><i style="width:100.0%"></i><em style="left:36.1%"></em></div><div class="work-barcap"><span>本期最高 <b>112.8万</b></span><span>账号中位 <b>40.7万</b> · 高于中位 177%</span></div><p class="dm-note">本月最高。没讲版型，讲 155 穿大衣怎么不压个子，前五秒直接报身高体重，完播比平均高 6 个点。</p></article><article class="work"><div class="work-h"><span class="work-date">11-08</span><span class="schip ">日常</span></div><div class="work-t">秋游</div><div class="work-stats"><span class="wstat num"><b>52.1万</b><small>播放</small></span><span class="wstat num"><b>2.4万</b><small>互动</small></span></div><div class="work-bar" aria-hidden="true"><i style="width:46.2%"></i><em style="left:36.1%"></em></div><div class="work-barcap"><span>本期最高 <b>112.8万</b></span><span>账号中位 <b>40.7万</b> · 高于中位 28%</span></div><p class="dm-note">纯日常，没挂车，树叶那段被截成表情包转出去了，转发里六成来自站外。</p></article><article class="work"><div class="work-h"><span class="work-date">11-07</span><span class="schip ">商单</span></div><div class="work-t">半坡 · 食品</div><div class="work-stats"><span class="wstat num"><b>94.3万</b><small>播放</small></span><span class="wstat num"><b>4.5万</b><small>互动</small></span></div><div class="work-bar" aria-hidden="true"><i style="width:83.6%"></i><em style="left:36.1%"></em></div><div class="work-barcap"><span>本期最高 <b>112.8万</b></span><span>账号中位 <b>40.7万</b> · 高于中位 132%</span></div><p class="dm-note">周六早上 7 点发，拍的是第一口烫到舌头，评论区在晒自己的速溶，品牌方当天就转了。</p></article><article class="work"><div class="work-h"><span class="work-date">11-05</span><span class="schip ">商单</span></div><div class="work-t">雾屿 · 香水</div><div class="work-stats"><span class="wstat num"><b>21.6万</b><small>播放</small></span><span class="wstat num"><b>1.1万</b><small>互动</small></span></div><div class="work-bar" aria-hidden="true"><i style="width:19.1%"></i><em style="left:36.1%"></em></div><div class="work-barcap"><span>本期最高 <b>112.8万</b></span><span>账号中位 <b>40.7万</b> · 低于中位 47%</span></div><p class="dm-note">香水看不见，我让她先讲“喷完去见了前任”这个场景，播放一般，收藏率却是本月第二，有人存着准备买。</p></article><article class="work"><div class="work-h"><span class="work-date">11-03</span><span class="schip ">商单</span></div><div class="work-t">栖木 · 护肤</div><div class="work-stats"><span class="wstat num"><b>68.4万</b><small>播放</small></span><span class="wstat num"><b>3万</b><small>互动</small></span></div><div class="work-bar" aria-hidden="true"><i style="width:60.6%"></i><em style="left:36.1%"></em></div><div class="work-barcap"><span>本期最高 <b>112.8万</b></span><span>账号中位 <b>40.7万</b> · 高于中位 68%</span></div><p class="dm-note">开头直接挤一泵涂半张脸，前三秒给对比，评论区全在问链接；这条拍了两版，第一版讲成分太像广告，弃了。</p></article></div>
+    <p class="tip">条长 = 本条播放 / 本期最高；竖线 = 账号历史中位（有播放数据的全部作品）。平台、时长、音乐取自本周报数据，没有额外抓取。</p>
+  </section>
+
+  <section class="card" aria-labelledby="hSugs">
+    <div class="sec-h">
+      <h2 id="hSugs">优化建议</h2>
+      <span class="sec-n">按报告原文排序</span>
+    </div>
+    <div class="sug-cover"><span class="sug-cover-t">诊断覆盖 <b>10/10</b> 条有播放数据</span><span class="sug-seg" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div><ol class="sugs"><li><span class="sg-n">01</span><div class="sg-t">前五秒先给结果或数字，12 月的商单脚本我都按这个改，不再从产品讲起。</div></li><li><span class="sg-n">02</span><div class="sg-t">家居、母婴别按美妆的拍法拍，换成“用了一周之后”的实拍，先拍问题再拍东西。</div></li><li><span class="sg-n">03</span><div class="sg-t">口播超过 15 秒的全压字幕，洗护和数码一讲参数就掉人，这两类尤其。</div></li><li><span class="sg-n">04</span><div class="sg-t">购物分享先想清楚“不推荐什么”，用踩坑开场；这个月那条只讲便宜，没立场，数据也给了答案。</div></li></ol>
+  </section>
+
+  <footer class="foot">
+    <div><b>数据每周一自动更新</b> · 本期生成于 2026-11-27 09:30</div>
+    <div>本页为演示案例，可直接转发给达人查看。</div>
+    <div>热点缩略图取自作品原平台，版权归原作者及平台所有。</div>
+    <div class="dm-foot"><b>案例演示 · 数据为虚构示例</b></div><div class="dm-foot">小满为虚构达人，品牌与数据均为示例。</div>
+  </footer>
+</main>
+
+</body>
+</html>
